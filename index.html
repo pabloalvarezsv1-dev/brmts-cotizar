@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BR Tires Cotizar</title>
+<meta name="claude:search" content="Calculadora de cotizaciones para un servicio móvil de llantas. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y gasolina, y la ganancia.">
+<meta name="theme-color" content="#e3120b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BR Cotizar">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6d1);--panel:light-dark(#e3ecf0,#1a2830);--line:light-dark(#cfd9de,#2c3c46)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 0;position:sticky;top:0;z-index:5}
+.bar h1{font-size:clamp(22px,5vw,30px)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 16px}
+.sub{margin:4px 0 12px;font-size:14px;opacity:.9}
+.tabs{display:flex;gap:4px;margin-top:10px}
+.tabs a{color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;min-height:44px;border-radius:10px 10px 0 0;opacity:.85}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+</style>
+<header class="bar"><div class="wrap">
+<h1>Baton Rouge Mobile Tire Service</h1>
+<p class="sub">Cotizador</p>
+</div></header>
+
+<!-- ============ CALCULADORA ============ -->
+<style>
+#vC main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:20px 0 28px}
+@media(max-width:760px){#vC main{grid-template-columns:minmax(0,1fr)}}
+#vC fieldset{border:0;margin:0;padding:0}
+#vC label{display:block;font-weight:600;font-size:15px;margin:16px 0 6px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+#vC input[type=number]{width:100%;font-size:20px;padding:10px 12px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg input{position:absolute;opacity:0}
+#vC .seg label{margin:0;text-align:center;padding:12px;min-height:48px;cursor:pointer;font-size:16px}
+.seg input:checked+label{background:var(--ink);color:var(--bg)}
+.seg input:focus-visible+label{outline:3px solid var(--slate);outline-offset:-3px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:10px}
+.chk input{width:22px;height:22px}
+#vC .chk label{margin:0;font-weight:500}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
+.step button{font:inherit;font-size:24px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+#vC .step input{text-align:center}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+#vC .grid2 input{font-size:17px}
+.res{background:var(--panel);border-radius:14px;padding:20px;align-self:start}
+.big{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(44px,10vw,64px);line-height:1;margin:4px 0 2px}
+.lab{font-size:14px;color:var(--mute)}
+.night{display:none;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:middle}
+.res.isn .night{display:inline-block}
+.rows{margin-top:16px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row>span:last-child{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row.sub{padding:5px 0 5px 14px;font-size:14px;color:var(--mute);border-bottom:1px dashed var(--line)}
+.row.sub>span:last-child{font-weight:500}
+.split{margin-top:18px}
+.sbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line)}
+.sbar i{display:block;height:100%}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.gan{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gan strong{font-size:28px;color:var(--slate);font-variant-numeric:tabular-nums}
+.btn{margin-top:12px;width:100%;min-height:50px;font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer}
+.btn.p{background:var(--red);color:#fff}
+.btn.s{background:var(--ink);color:var(--bg)}
+</style>
+<section id="vC" style="padding-top:4px"><div class="wrap"><main>
+<form onsubmit="return false">
+<fieldset>
+<label>¿Día o noche?</label>
+<div class="seg">
+<input type="radio" name="turno" id="dia" value="dia" checked><label for="dia">Día</label>
+<input type="radio" name="turno" id="noche" value="noche"><label for="noche">Noche</label>
+</div>
+
+<label for="millas">Millas hasta el cliente <span class="hint">(solo ida)</span></label>
+<input type="number" id="millas" inputmode="decimal" min="0" step="0.1" value="15">
+<div class="chk"><input type="checkbox" id="ida" checked><label for="ida">Contar ida y vuelta (×2)</label></div>
+
+<label for="cant">Cantidad de llantas</label>
+<div class="step">
+<button type="button" id="menos" aria-label="Quitar una llanta">−</button>
+<input type="number" id="cant" inputmode="numeric" min="0" step="1" value="2">
+<button type="button" id="mas" aria-label="Agregar una llanta">+</button>
+</div>
+
+<label for="costo">Lo que les costó cada llanta ($)</label>
+<input type="number" id="costo" inputmode="decimal" min="0" step="0.01" value="20">
+
+<label for="mano">Mano de obra ($) <span class="hint">(instalación, balanceo y visita; total del trabajo)</span></label>
+<input type="number" id="mano" inputmode="decimal" min="0" step="1" value="80">
+</fieldset>
+
+<details>
+<summary>Ajustes del negocio (se cambian una vez)</summary>
+<div class="grid2">
+<div><label for="markup">Ganancia en la llanta (%)</label><input type="number" id="markup" inputmode="decimal" min="0" step="5" value="100"></div>
+<div><label for="mult">Recargo de noche (×)</label><input type="number" id="mult" inputmode="decimal" min="1" step="0.25" value="1.5"></div>
+<div><label for="tdesg">Desgaste de la van por milla ($)</label><input type="number" id="tdesg" inputmode="decimal" min="0" step="0.05" value="0.75"></div>
+<div><label for="mant">Mantenimiento van (% del desgaste)</label><input type="number" id="mant" inputmode="decimal" min="0" step="1" value="20"></div>
+<div><label for="mpg">MPG de la van</label><input type="number" id="mpg" inputmode="decimal" min="1" step="0.5" value="12"></div>
+<div><label for="gas">Galón de gasolina ($)</label><input type="number" id="gas" inputmode="decimal" min="0" step="0.01" value="4.00"></div>
+</div>
+<p class="hint">El recargo de noche se aplica solo a la mano de obra. Las llantas y el cargo por servicio no cambian.</p>
+</details>
+</form>
+
+<section class="res" id="res" aria-live="polite">
+<div class="lab">Precio total para el cliente <span class="night">Noche</span> <span class="hint">(antes de taxes)</span></div>
+<div class="big" id="total">$0</div>
+<div class="lab" id="sub"></div>
+<div class="rows" id="rows"></div>
+<div class="split">
+<div class="lab" style="margin-bottom:6px">¿A dónde va cada dólar?</div>
+<div class="sbar" id="sbar"></div>
+<div class="leg" id="leg"></div>
+</div>
+<div class="gan"><span>Ganancia (llantas + mano de obra)</span><strong id="gan">$0</strong></div>
+<button class="btn p" id="copiarC" type="button">Copiar cotización</button>
+</section>
+</main></div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const m=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copiado ✓'}catch(e){btn.textContent='No se pudo copiar'}setTimeout(()=>btn.textContent=label,1800)}
+
+/* ---------- calculadora ---------- */
+const cFields=['millas','ida','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','dia','noche'];
+const n=id=>Math.max(0,parseFloat($(id).value)||0);
+let Q={},quoteTxt='';
+function calc(){
+ const noche=$('noche').checked,mult=noche?Math.max(1,n('mult')):1;
+ const millas=n('millas')*($('ida').checked?2:1);
+ const cant=Math.round(n('cant')),costo=n('costo');
+ const pLl=costo*(1+n('markup')/100),llantas=pLl*cant;
+ const mano=n('mano')*mult;
+ const desg=millas*n('tdesg');
+ const mant=desg*n('mant')/100;
+ const mpg=Math.max(1,n('mpg')),gal=millas/mpg,gasC=gal*n('gas');
+ const serv=desg+mant+gasC;
+ const total=llantas+mano+serv;
+ const costoLl=costo*cant,gan=total-costoLl-serv;
+ Q={noche,cant,pLl,mano,serv,desg,mant,gasC,total,millas};
+ $('res').classList.toggle('isn',noche);
+ $('total').textContent=m(total);
+ $('sub').textContent=`${cant} llanta${cant===1?'':'s'} · ${millas.toFixed(1)} millas recorridas · ${noche?'servicio de noche':'servicio de día'}`;
+ $('rows').innerHTML=
+  `<div class="row"><span>Llantas<small>${cant} × ${m(pLl)}</small></span><span>${m(llantas)}</span></div>`+
+  `<div class="row"><span>Mano de obra<small>${noche?`${m(n('mano'))} × ${mult} (noche)`:'Instalación, balanceo y visita'}</small></span><span>${m(mano)}</span></div>`+
+  `<div class="row"><span>Cargo por servicio<small>Lo que cuesta mover la van</small></span><span>${m(serv)}</span></div>`+
+  `<div class="row sub"><span>Desgaste de la van · ${millas.toFixed(1)} mi × ${m(n('tdesg'))}</span><span>${m(desg)}</span></div>`+
+  `<div class="row sub"><span>Mantenimiento · ${n('mant')}% del desgaste</span><span>${m(mant)}</span></div>`+
+  `<div class="row sub"><span>Gasolina · ${gal.toFixed(2)} gal a ${mpg} MPG</span><span>${m(gasC)}</span></div>`;
+ const parts=[['Costo de llantas',costoLl,'#2e6f8e'],['Gasolina',gasC,'#9aa7af'],['Fondo de la van',desg+mant,'#5b6670'],['Ganancia',Math.max(0,gan),'#e3120b']];
+ const sum=parts.reduce((s,p)=>s+p[1],0)||1;
+ $('sbar').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
+ $('leg').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${m(p[1])}</span>`).join('');
+ $('gan').textContent=m(gan);$('gan').style.color=gan<0?'var(--red)':'';
+ quoteTxt=`Cotización - Baton Rouge Mobile Tire Service\nLlantas (${cant} × ${m(pLl)}): ${m(llantas)}\nMano de obra${noche?' (noche)':''}: ${m(mano)}\nCargo por servicio: ${m(serv)}\nTotal antes de taxes: ${m(total)}`;
+ store.set('brmts-calc',Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value])));
+}
+function loadCalc(s){if(!s)return;for(const k in s){const e=$(k);if(!e)continue;if(e.type==='checkbox'||e.type==='radio')e.checked=!!s[k];else e.value=s[k]}}
+$('vC').addEventListener('input',calc);$('vC').addEventListener('change',calc);
+$('mas').addEventListener('click',()=>{$('cant').value=Math.round(n('cant'))+1;calc()});
+$('menos').addEventListener('click',()=>{$('cant').value=Math.max(0,Math.round(n('cant'))-1);calc()});
+$('copiarC').addEventListener('click',()=>copy($('copiarC'),quoteTxt,'Copiar cotización'));
+
+/* ---------- arranque ---------- */
+loadCalc(store.get('brmts-calc'));
+const h=window.claude?.hot;
+const snap=()=>Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value]));
+h?.snapshot?.(snap);
+const start=d=>{if(d&&typeof d==='object'&&'millas' in d)loadCalc(d);calc()};
+h?.ready?h.ready(start):start(h?.data??null);
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
