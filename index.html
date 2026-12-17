@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BR Tires Cotizar</title>
-<meta name="claude:search" content="Calculadora de cotizaciones para un servicio móvil de llantas. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y gasolina, y la ganancia.">
+<meta name="claude:search" content="Calculadora de cotizaciones para un servicio móvil de llantas. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y diésel, el tax estatal y de parroquia, el total y la ganancia.">
 <meta name="theme-color" content="#e3120b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -122,15 +122,17 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <div><label for="mult">Recargo de noche (×)</label><input type="number" id="mult" inputmode="decimal" min="1" step="0.25" value="1.5"></div>
 <div><label for="tdesg">Desgaste de la van por milla ($)</label><input type="number" id="tdesg" inputmode="decimal" min="0" step="0.05" value="0.75"></div>
 <div><label for="mant">Mantenimiento van (% del desgaste)</label><input type="number" id="mant" inputmode="decimal" min="0" step="1" value="20"></div>
-<div><label for="mpg">MPG de la van</label><input type="number" id="mpg" inputmode="decimal" min="1" step="0.5" value="12"></div>
-<div><label for="gas">Galón de gasolina ($)</label><input type="number" id="gas" inputmode="decimal" min="0" step="0.01" value="4.00"></div>
+<div><label for="mpg">MPG de la van <span class="hint">(Transit 350 2016 diésel)</span></label><input type="number" id="mpg" inputmode="decimal" min="1" step="0.5" value="16"></div>
+<div><label for="gas">Galón de diésel ($)</label><input type="number" id="gas" inputmode="decimal" min="0" step="0.01" value="5.02"></div>
+<div><label for="tEst">Tax estatal (%)</label><input type="number" id="tEst" inputmode="decimal" min="0" step="0.01" value="5"></div>
+<div><label for="tPar">Tax de parroquia (%)</label><input type="number" id="tPar" inputmode="decimal" min="0" step="0.01" value="5.5"></div>
 </div>
-<p class="hint">El recargo de noche se aplica solo a la mano de obra. Las llantas y el cargo por servicio no cambian.</p>
+<p class="hint">El recargo de noche se aplica solo a la mano de obra. Las llantas y el cargo por servicio no cambian. Diésel inicial: $5.02, el promedio más alto de Louisiana (Alexandria) según AAA el 17 de diciembre de 2026; cámbialo cuando suba o baje.</p>
 </details>
 </form>
 
 <section class="res" id="res" aria-live="polite">
-<div class="lab">Precio total para el cliente <span class="night">Noche</span> <span class="hint">(antes de taxes)</span></div>
+<div class="lab">Precio total para el cliente <span class="night">Noche</span> <span class="hint">(con taxes)</span></div>
 <div class="big" id="total">$0</div>
 <div class="lab" id="sub"></div>
 <div class="rows" id="rows"></div>
@@ -153,7 +155,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch
 async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copiado ✓'}catch(e){btn.textContent='No se pudo copiar'}setTimeout(()=>btn.textContent=label,1800)}
 
 /* ---------- calculadora ---------- */
-const cFields=['millas','ida','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','dia','noche'];
+const cFields=['millas','ida','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','tEst','tPar','dia','noche'];
 const n=id=>Math.max(0,parseFloat($(id).value)||0);
 let Q={},quoteTxt='';
 function calc(){
@@ -166,8 +168,10 @@ function calc(){
  const mant=desg*n('mant')/100;
  const mpg=Math.max(1,n('mpg')),gal=millas/mpg,gasC=gal*n('gas');
  const serv=desg+mant+gasC;
- const total=llantas+mano+serv;
- const costoLl=costo*cant,gan=total-costoLl-serv;
+ const subtotal=llantas+mano+serv;
+ const rE=n('tEst'),rP=n('tPar'),txE=subtotal*rE/100,txP=subtotal*rP/100,taxes=txE+txP;
+ const total=subtotal+taxes;
+ const costoLl=costo*cant,gan=subtotal-costoLl-serv;
  Q={noche,cant,pLl,mano,serv,desg,mant,gasC,total,millas};
  $('res').classList.toggle('isn',noche);
  $('total').textContent=m(total);
@@ -175,16 +179,20 @@ function calc(){
  $('rows').innerHTML=
   `<div class="row"><span>Llantas<small>${cant} × ${m(pLl)}</small></span><span>${m(llantas)}</span></div>`+
   `<div class="row"><span>Mano de obra<small>${noche?`${m(n('mano'))} × ${mult} (noche)`:'Instalación, balanceo y visita'}</small></span><span>${m(mano)}</span></div>`+
-  `<div class="row"><span>Cargo por servicio<small>Lo que cuesta mover la van</small></span><span>${m(serv)}</span></div>`+
+  `<div class="row"><span>Cargo por servicio<small>Desgaste, mantenimiento y diésel de la van</small></span><span>${m(serv)}</span></div>`+
   `<div class="row sub"><span>Desgaste de la van · ${millas.toFixed(1)} mi × ${m(n('tdesg'))}</span><span>${m(desg)}</span></div>`+
   `<div class="row sub"><span>Mantenimiento · ${n('mant')}% del desgaste</span><span>${m(mant)}</span></div>`+
-  `<div class="row sub"><span>Gasolina · ${gal.toFixed(2)} gal a ${mpg} MPG</span><span>${m(gasC)}</span></div>`;
- const parts=[['Costo de llantas',costoLl,'#2e6f8e'],['Gasolina',gasC,'#9aa7af'],['Fondo de la van',desg+mant,'#5b6670'],['Ganancia',Math.max(0,gan),'#e3120b']];
+  `<div class="row sub"><span>Diésel · ${gal.toFixed(2)} gal a ${mpg} MPG × ${m(n('gas'))}</span><span>${m(gasC)}</span></div>`+
+  `<div class="row"><span>Subtotal</span><span>${m(subtotal)}</span></div>`+
+  `<div class="row sub"><span>Tax estatal Louisiana · ${rE}%</span><span>${m(txE)}</span></div>`+
+  `<div class="row sub"><span>Tax de parroquia · ${rP}%</span><span>${m(txP)}</span></div>`+
+  `<div class="row"><span>Total de taxes · ${+(rE+rP).toFixed(3)}%</span><span>${m(taxes)}</span></div>`;
+ const parts=[['Costo de llantas',costoLl,'#2e6f8e'],['Diésel',gasC,'#9aa7af'],['Taxes',taxes,'#c7b26a'],['Fondo de la van',desg+mant,'#5b6670'],['Ganancia',Math.max(0,gan),'#e3120b']];
  const sum=parts.reduce((s,p)=>s+p[1],0)||1;
  $('sbar').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
  $('leg').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${m(p[1])}</span>`).join('');
  $('gan').textContent=m(gan);$('gan').style.color=gan<0?'var(--red)':'';
- quoteTxt=`Cotización - Baton Rouge Mobile Tire Service\nLlantas (${cant} × ${m(pLl)}): ${m(llantas)}\nMano de obra${noche?' (noche)':''}: ${m(mano)}\nCargo por servicio: ${m(serv)}\nTotal antes de taxes: ${m(total)}`;
+ quoteTxt=`Cotización - Baton Rouge Mobile Tire Service\nLlantas (${cant} × ${m(pLl)}): ${m(llantas)}\nMano de obra${noche?' (noche)':''}: ${m(mano)}\nCargo por servicio: ${m(serv)}\nSubtotal: ${m(subtotal)}\nTax estatal (${rE}%): ${m(txE)}\nTax parroquia (${rP}%): ${m(txP)}\nTotal: ${m(total)}`;
  store.set('brmts-calc',Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value])));
 }
 function loadCalc(s){if(!s)return;for(const k in s){const e=$(k);if(!e)continue;if(e.type==='checkbox'||e.type==='radio')e.checked=!!s[k];else e.value=s[k]}}
@@ -194,7 +202,7 @@ $('menos').addEventListener('click',()=>{$('cant').value=Math.max(0,Math.round(n
 $('copiarC').addEventListener('click',()=>copy($('copiarC'),quoteTxt,'Copiar cotización'));
 
 /* ---------- arranque ---------- */
-loadCalc(store.get('brmts-calc'));
+{const o=store.get('brmts-calc');if(o&&!('tEst' in o)){delete o.mpg;delete o.gas}loadCalc(o)}
 const h=window.claude?.hot;
 const snap=()=>Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value]));
 h?.snapshot?.(snap);

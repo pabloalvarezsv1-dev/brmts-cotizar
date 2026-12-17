@@ -68,10 +68,12 @@ Después de abrirla una vez con internet, funciona aunque no haya señal.
 | **Llantas** | costo de la llanta × (1 + ganancia %) × cantidad | 100% de ganancia |
 | **Mano de obra** | lo que escribas (ya incluye la instalación, el balanceo y la visita) | $80 |
 | **Recargo de noche** | mano de obra × 1.5 | ×1.5 |
-| **Cargo por servicio** | desgaste + mantenimiento + gasolina | (ver abajo) |
+| **Cargo por servicio** | desgaste + mantenimiento + diésel | (ver abajo) |
 | ↳ Desgaste de la van | millas × $ por milla | $0.75 por milla |
 | ↳ Mantenimiento | % del desgaste (aceite, frenos, llantas, piezas) | 20% |
-| ↳ Gasolina | millas ÷ MPG × precio del galón | 12 MPG, $4.00 el galón |
+| ↳ Diésel | millas ÷ MPG × precio del galón | 16 MPG (Ford Transit 350 2016, 3.2L diésel), $5.02 el galón |
+| **Tax estatal** | subtotal × 5% | 5% |
+| **Tax de parroquia** | subtotal × 5.5% | 5.5% |
 
 Las millas se cuentan de ida y vuelta (×2), a menos que se desmarque esa casilla.
 Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los recuerda.
