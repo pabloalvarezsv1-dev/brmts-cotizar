@@ -82,6 +82,9 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 .sbar i{display:block;height:100%}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px}
 .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.libre .row{padding:7px 0;font-size:15px}
+.libre .row.minus>span:first-child::before{content:"− ";color:var(--red);font-weight:700}
+.libre .row.tot{border-bottom:0;border-top:2px solid var(--ink);font-weight:600}
 .gan{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .gan strong{font-size:28px;color:var(--slate);font-variant-numeric:tabular-nums}
 .btn{margin-top:12px;width:100%;min-height:50px;font:inherit;font-weight:600;border:0;border-radius:10px;cursor:pointer}
@@ -141,7 +144,12 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <div class="sbar" id="sbar"></div>
 <div class="leg" id="leg"></div>
 </div>
-<div class="gan"><span>Ganancia (llantas + mano de obra)</span><strong id="gan">$0</strong></div>
+<div class="libre">
+<div class="lab" style="margin:18px 0 6px">¿Cuánto queda libre?</div>
+<div id="libre"></div>
+</div>
+<div class="gan"><span>Ganancia libre</span><strong id="gan">$0</strong></div>
+<p class="hint" id="ganNota" style="margin:4px 0 0"></p>
 <button class="btn p" id="copiarC" type="button">Copiar cotización</button>
 </section>
 </main></div></section>
@@ -162,16 +170,17 @@ function calc(){
  const noche=$('noche').checked,mult=noche?Math.max(1,n('mult')):1;
  const millas=n('millas')*($('ida').checked?2:1);
  const cant=Math.round(n('cant')),costo=n('costo');
- const pLl=costo*(1+n('markup')/100),llantas=pLl*cant;
- const mano=n('mano')*mult;
- const desg=millas*n('tdesg');
- const mant=desg*n('mant')/100;
- const mpg=Math.max(1,n('mpg')),gal=millas/mpg,gasC=gal*n('gas');
- const serv=desg+mant+gasC;
- const subtotal=llantas+mano+serv;
- const rE=n('tEst'),rP=n('tPar'),txE=subtotal*rE/100,txP=subtotal*rP/100,taxes=txE+txP;
- const total=subtotal+taxes;
- const costoLl=costo*cant,gan=subtotal-costoLl-serv;
+ const r2=x=>Math.round(x*100)/100;
+ const pLl=r2(costo*(1+n('markup')/100)),llantas=r2(pLl*cant);
+ const mano=r2(n('mano')*mult);
+ const desg=r2(millas*n('tdesg'));
+ const mant=r2(desg*n('mant')/100);
+ const mpg=Math.max(1,n('mpg')),gal=millas/mpg,gasC=r2(gal*n('gas'));
+ const serv=r2(desg+mant+gasC);
+ const subtotal=r2(llantas+mano+serv);
+ const rE=n('tEst'),rP=n('tPar'),txE=r2(subtotal*rE/100),txP=r2(subtotal*rP/100),taxes=r2(txE+txP);
+ const total=r2(subtotal+taxes);
+ const costoLl=r2(costo*cant),gan=r2(total-taxes-costoLl-gasC-desg-mant);
  Q={noche,cant,pLl,mano,serv,desg,mant,gasC,total,millas};
  $('res').classList.toggle('isn',noche);
  $('total').textContent=m(total);
@@ -187,11 +196,21 @@ function calc(){
   `<div class="row sub"><span>Tax estatal Louisiana · ${rE}%</span><span>${m(txE)}</span></div>`+
   `<div class="row sub"><span>Tax de parroquia · ${rP}%</span><span>${m(txP)}</span></div>`+
   `<div class="row"><span>Total de taxes · ${+(rE+rP).toFixed(3)}%</span><span>${m(taxes)}</span></div>`;
- const parts=[['Costo de llantas',costoLl,'#2e6f8e'],['Diésel',gasC,'#9aa7af'],['Taxes',taxes,'#c7b26a'],['Fondo de la van',desg+mant,'#5b6670'],['Ganancia',Math.max(0,gan),'#e3120b']];
+ const parts=[['Taxes',taxes,'#c7b26a'],['Costo de llantas',costoLl,'#2e6f8e'],['Diésel',gasC,'#9aa7af'],['Fondo de la van',desg+mant,'#5b6670'],['Ganancia libre',Math.max(0,gan),'#e3120b']];
  const sum=parts.reduce((s,p)=>s+p[1],0)||1;
  $('sbar').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
  $('leg').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${m(p[1])}</span>`).join('');
+ const libre=[
+  ['Total que paga el cliente','Llantas + mano de obra + cargo por servicio + taxes',total,''],
+  ['Taxes','Se le pagan al estado y a la parroquia, no son tuyos',taxes,'minus'],
+  ['Costo de las llantas',`Lo que pagaste por ${cant} llanta${cant===1?'':'s'}; se repone para comprar más`,costoLl,'minus'],
+  ['Diésel','Lo que se gasta en el viaje',gasC,'minus'],
+  ['Fondo de la van','Desgaste + mantenimiento; se guarda para aceite, frenos y piezas',desg+mant,'minus']
+ ];
+ $('libre').innerHTML=libre.map(([a,b,c,k])=>`<div class="row ${k}"><span>${a}<small>${b}</small></span><span>${m(c)}</span></div>`).join('');
  $('gan').textContent=m(gan);$('gan').style.color=gan<0?'var(--red)':'';
+ const ganLl=llantas-costoLl;
+ $('ganNota').textContent=gan<0?'Ojo: con estos números el servicio pierde dinero.':`Sale de ${m(ganLl)} de ganancia en las llantas (lo que se cobró de más sobre su costo) + ${m(mano)} de mano de obra.`;
  quoteTxt=`Cotización - Baton Rouge Mobile Tire Service\nLlantas (${cant} × ${m(pLl)}): ${m(llantas)}\nMano de obra${noche?' (noche)':''}: ${m(mano)}\nCargo por servicio: ${m(serv)}\nSubtotal: ${m(subtotal)}\nTax estatal (${rE}%): ${m(txE)}\nTax parroquia (${rP}%): ${m(txP)}\nTotal: ${m(total)}`;
  store.set('brmts-calc',Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k).type==='radio'?$(k).checked:$(k).value])));
 }
