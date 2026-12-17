@@ -83,7 +83,7 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Cómo cambiar algo más adelante
 
 1. En GitHub, abre `index.html`, toca el lápiz (✏️ Edit), haz el cambio y toca **Commit changes**.
-2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v3`; la próxima sería `brmts-cotizar-v4`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
+2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v4`; la próxima sería `brmts-cotizar-v5`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
 3. En 1 o 2 minutos el link ya tiene la versión nueva. Los teléfonos la bajan la próxima vez que abran la app con internet.
 
 ---
