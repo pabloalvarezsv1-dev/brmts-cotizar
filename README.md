@@ -83,7 +83,7 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Cómo cambiar algo más adelante
 
 1. En GitHub, abre `index.html`, toca el lápiz (✏️ Edit), haz el cambio y toca **Commit changes**.
-2. Abre `sw.js` y cambia `brmts-cotizar-v1` por `brmts-cotizar-v2` (y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
+2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v2`; la próxima sería `brmts-cotizar-v3`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
 3. En 1 o 2 minutos el link ya tiene la versión nueva. Los teléfonos la bajan la próxima vez que abran la app con internet.
 
 ---
@@ -91,5 +91,6 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Bueno saber
 
 - **Los ajustes se guardan solo en ese teléfono.** Cada trabajador tiene los suyos.
-- **Los precios son antes de taxes.** Los taxes se suman en la app de Recibo.
+- **El total ya incluye taxes:** 5% estatal y 5.5% de parroquia, sobre el subtotal. Las tasas se cambian en "Ajustes del negocio".
+- **El diésel cambia seguido.** El precio inicial ($5.02) fue el promedio más alto de Louisiana el 17 de diciembre de 2026; actualízalo en "Ajustes del negocio".
 - El botón **Copiar cotización** la copia para pegarla en un mensaje al cliente.
