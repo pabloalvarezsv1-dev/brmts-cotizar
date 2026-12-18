@@ -184,6 +184,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <label class="qcli" for="qCli">Cliente <em>(opcional, sale en el PDF)</em></label>
 <input id="qCli" autocomplete="off" placeholder="Nombre del cliente">
 <button class="btn p" id="hacerRec" type="button">Hacer recibo con este subtotal →</button>
+<button class="btn s2" id="hacerRec0" type="button">Hacer recibo sin este subtotal</button>
 <button class="btn s2" id="qPdf" type="button">Crear PDF de la cotización</button>
 <button class="btn s2" id="copiarC" type="button">Copiar cotización</button>
 <p id="qMsg" aria-live="polite"></p>
@@ -310,6 +311,7 @@ $('copiarC').addEventListener('click',()=>copy($('copiarC'),quoteTxt,'Copiar cot
 /* ---------- PDF y recibo ---------- */
 const enDesc=()=>{const c=Q.cant;return [c>0?`${c} used tire${c===1?'':'s'}`:'', 'mounting & balancing','mobile service'+(Q.noche?' (after hours)':'')].filter(Boolean).join(', ')};
 const bizInfo=()=>{const r=store.get('brmts-recibo2')||{};return{dir:r.bDir||'4682 Yvonne Dr, Baker, LA 70714',tel:r.bTel||'225-936-2521',mail:r.bMail||''}};
+$('hacerRec0').addEventListener('click',()=>{store.set('brmts-handoff',{blank:true,ts:Date.now()});location.href='recibo.html'});
 $('hacerRec').addEventListener('click',()=>{
  store.set('brmts-handoff',{sub:Q.subtotal,desc:enDesc(),cli:$('qCli').value.trim(),ts:Date.now()});
  location.href='recibo.html';
