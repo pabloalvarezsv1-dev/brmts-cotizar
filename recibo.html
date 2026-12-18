@@ -159,6 +159,33 @@ body.view .paperwrap{max-width:640px;margin:0 auto;width:100%}
 .pfoot{margin:26px 28px 0;padding:14px 0 24px;border-top:1px solid var(--pline);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--pmute)}
 .pfoot b{color:var(--pink);font-weight:600}
 .thanks{font-weight:500;font-size:12.5px;color:var(--pmute)}
+
+
+/* recibo más largo */
+.phead{padding:30px 28px 22px}.phead img{max-width:200px}
+.ttl{padding:18px 0}
+.ttl dd.st{font-size:11px;letter-spacing:1px;text-transform:uppercase;justify-self:end;border:1px solid currentColor;border-radius:4px;padding:1px 7px}
+.st.paid{color:var(--deep);background:#f3f5f9}.st.pend{color:#6b7280;background:#f6f7f9;border-style:dashed!important}
+.to2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:22px 28px 8px}
+.to2 .who{font-size:14px;line-height:1.6;color:#374151}.to2 .who b{font-size:15px;font-weight:600;color:var(--pink)}
+.items{margin-top:20px}.items .ln{padding:18px 12px}
+.sums{margin-top:12px}.sums div{padding:8px 0}
+.pay{margin:26px 28px 0;padding:16px 18px;background:#f6f7f9;border:1px solid var(--pline);border-radius:6px}
+.pay .lbl{margin-bottom:8px}
+.prow{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13.5px;color:#4b5563}.prow b{color:var(--pink);font-weight:600;font-variant-numeric:tabular-nums}
+.pfoot2{margin:26px 28px 0;padding:18px 0 26px;border-top:1px solid var(--pline);text-align:center}
+.pfoot2 p{margin:0;font-size:12.5px;color:var(--pmute)}
+.pfoot2 .thx{font-size:15px;font-weight:600;color:var(--deep);margin-bottom:4px}
+@media(max-width:480px){
+ .phead{padding:22px 18px 16px}.phead img{max-width:160px}
+ .ttl{margin:0 18px;padding:14px 0}
+ .to2{padding:16px 18px 4px;gap:12px}.to2 .who{font-size:12.5px;line-height:1.5}.to2 .who b{font-size:13.5px}
+ .items{margin:16px 18px 0}.items .ln{padding:14px 10px}
+ .sums{margin:8px 18px 0 auto;width:min(300px,calc(100% - 36px))}.sums div{padding:6px 0}
+ .pay{margin:20px 18px 0;padding:12px 14px}.prow{font-size:12.5px;padding:3px 0}
+ .pfoot2{margin:20px 18px 0;padding:14px 0 20px}.pfoot2 .thx{font-size:14px}.pfoot2 p{font-size:11.5px}
+}
+
 .hintv{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
 @media(max-width:480px){
  .ttl{margin:0 16px;padding:10px 0}.ttl h3{font-size:18px;letter-spacing:3px}.ttl dl{font-size:12px}
@@ -188,10 +215,10 @@ body.view .sendbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr
 <img src="logo.webp" width="900" height="342" alt="Baton Rouge Mobile Tires Service">
 <div class="biz"><b>Baton Rouge Mobile Tires Service</b><span id="pBiz"></span></div>
 </div>
-<div class="ttl"><h3>RECEIPT</h3><dl><dt>Date</dt><dd id="pFecha"></dd></dl></div>
-<div class="to">
+<div class="ttl"><h3>RECEIPT</h3><dl><dt>Date</dt><dd id="pFecha"></dd><dt>Status</dt><dd id="pStamp" class="st paid">Paid</dd></dl></div>
+<div class="to2">
 <div><div class="lbl">Bill to</div><div class="who" id="pCli"></div></div>
-<div class="stamp paid" id="pStamp">Paid</div>
+<div><div class="lbl">Service location</div><div class="who" id="pLoc"></div></div>
 </div>
 <div class="items">
 <div class="hd"><span>Description</span><span>Amount</span></div>
@@ -203,7 +230,17 @@ body.view .sendbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr
 <div class="t"><span id="lPar"></span><span class="amt" id="pPar"></span></div>
 <div class="tot"><span>TOTAL</span><span id="pTot"></span></div>
 </div>
-<div class="pfoot"><span>Payment method: <b id="pPago"></b></span><span class="thanks">Thank you for your business.</span></div>
+<div class="pay">
+<div class="lbl">Payment</div>
+<div class="prow"><span>Method</span><b id="pPago"></b></div>
+<div class="prow"><span id="pPaidL">Amount paid</span><b id="pPaid"></b></div>
+<div class="prow"><span>Balance due</span><b id="pBal"></b></div>
+</div>
+<div class="pfoot2">
+<p class="thx">Thank you for your business.</p>
+<p id="pAsk"></p>
+</div>
+<div class="band"></div>
 </article>
 <p class="hintv" id="hintv">El cliente lo ve en inglés. Tócale "Ver recibo y enviar PDF" para mandárselo.</p>
 </div>
@@ -235,15 +272,15 @@ function calc(){
  [...(v('bDir').includes(',')?[v('bDir').slice(0,v('bDir').indexOf(',')),v('bDir').slice(v('bDir').indexOf(',')+1).trim()]:[v('bDir')]),v('bTel')&&('Phone '+v('bTel')),v('bMail')].filter(Boolean).forEach(t=>{const s=document.createElement('span');s.style.display='block';s.textContent=t;$('pBiz').appendChild(s)});
  const veh=[v('vAno'),v('vMarca'),v('vModelo')].filter(Boolean).join(' ');
  $('pFecha').textContent=fmtFecha($('fecha').value)||'—';
- const who=$('pCli');who.innerHTML='';
- const lines=[[v('cli')||'Customer name',true],[v('tel')],[v('dir')],[veh&&('Vehicle: '+veh)]].filter(l=>l[0]);
- lines.forEach(([t,b])=>{const e=document.createElement(b?'b':'span');e.textContent=t;e.style.display='block';if(b&&!v('cli'))e.style.color='#9aa3b5';who.appendChild(e)});
+ const put=(el,lines)=>{el.innerHTML='';lines.filter(l=>l[0]).forEach(([t,b,g])=>{const e=document.createElement(b?'b':'span');e.textContent=t;e.style.display='block';if(g)e.style.color='#9aa3b5';el.appendChild(e)})};
+ put($('pCli'),[[v('cli')||'Customer name',true,!v('cli')],[v('tel')]]);
+ put($('pLoc'),[[v('dir')||'—'],[veh&&('Vehicle: '+veh)]]);
  $('pDesc').textContent=v('desc');
- const pend=$('estado').value==='Pendiente';$('pStamp').textContent=pend?'Pending':'Paid';$('pStamp').className='stamp '+(pend?'pend':'paid');
+ const pend=$('estado').value==='Pendiente';$('pStamp').textContent=pend?'Pending':'Paid';$('pStamp').className='st '+(pend?'pend':'paid');
  $('pSub').textContent=m(sub);$('pSub2').textContent=m(sub);
  $('lEst').textContent=`Louisiana state tax (${rE}%)`;$('pEst').textContent=m(tE);
  $('lPar').textContent=`Parish tax (${rP}%)`;$('pPar').textContent=m(tP);
- $('pTot').textContent=m(tot);const pay=PAY[$('pago').value]||$('pago').value;$('pPago').textContent=pay;
+ $('pTot').textContent=m(tot);$('pPaid').textContent=m(pend?0:tot);$('pBal').textContent=m(pend?tot:0);$('pAsk').textContent='Questions? Call '+(v('bTel')||'225-936-2521')+'.';const pay=PAY[$('pago').value]||$('pago').value;$('pPago').textContent=pay;
  txt=[
   ['BATON ROUGE MOBILE TIRES SERVICE',v('bDir'),v('bTel')&&('Phone '+v('bTel')),v('bMail')],
   ['RECEIPT',`Date: ${fmtFecha($('fecha').value)}`],
