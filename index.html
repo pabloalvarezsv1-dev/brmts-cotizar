@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BR Tires Cotizar</title>
-<meta name="claude:search" content="Calculadora de cotizaciones para Baton Rouge Mobile Tires Service, un servicio móvil de llantas, balanceo, frenos y asistencia vial. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y diésel, el tax estatal y de parroquia, el total y la ganancia libre. Diseño azul marino y azul rey con naranja y textura de llanta, estilo taller automotriz.">
-<meta name="theme-color" content="#0a1a44">
+<meta name="claude:search" content="Calculadora de cotizaciones para Baton Rouge Mobile Tires Service, un servicio móvil de llantas, balanceo, frenos y asistencia vial. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y diésel, el tax estatal y de parroquia, el total y la ganancia libre. Diseño color asfalto con naranja y el logo de la empresa arriba; es una herramienta interna para el dueño. Pregunta si las millas ya incluyen ida y vuelta.">
+<meta name="theme-color" content="#17191e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -14,93 +14,79 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Racing+Sans+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--navy:#0a1a44;--navy2:#102a6b;--blue:#1f56e0;--sky:#3fb0ff;--orange:#ff7a00;--orange2:#ff9a33;
---bg:light-dark(#eaf0fa,#060f2a);--card:light-dark(#fff,#0d1b42);--ink:light-dark(#0a1a44,#eef3ff);--mute:light-dark(#4f5f84,#9fb0d6);--line:light-dark(#d3ddef,#22346a);--field:light-dark(#f5f8fe,#0a163a)}
+:root{color-scheme:light dark;--asph:#17191e;--asph2:#23262d;--orange:#ff7a00;--orange2:#ff9a33;--lime:#b8e62e;
+--bg:light-dark(#f2f2ef,#0e0f12);--card:light-dark(#fff,#1a1c21);--ink:light-dark(#17191e,#f1f1ee);--mute:light-dark(#5f646d,#a3a7ae);--line:light-dark(#dcddd8,#30333a);--field:light-dark(#f7f7f4,#121317)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
 h1,h2,h3{margin:0;line-height:1.05}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
-input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.hero{position:relative;overflow:hidden;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 22px;
- background:radial-gradient(120% 90% at 15% 0%,#1f56e0 0%,#102a6b 45%,#0a1a44 100%)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
- background:repeating-linear-gradient(115deg,transparent 0 22px,#fff 22px 30px,transparent 30px 44px),repeating-linear-gradient(65deg,transparent 0 22px,#fff 22px 30px,transparent 30px 44px);
- -webkit-mask:linear-gradient(90deg,transparent 35%,#000 100%);mask:linear-gradient(90deg,transparent 35%,#000 100%)}
-.hero .wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px}
-.brand{display:grid;gap:6px}
-.brand h1{font-family:"Racing Sans One","Barlow Condensed",sans-serif;font-weight:400;font-size:clamp(38px,9vw,60px);letter-spacing:.5px;color:#fff;
- text-shadow:0 3px 0 #0a1a44,0 0 18px rgba(63,176,255,.55);-webkit-text-stroke:1px #3fb0ff}
-.brand .tag{justify-self:start;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-style:italic;font-size:clamp(17px,4vw,22px);
- background:linear-gradient(180deg,#2d6bff,#1846c4);border:2px solid #8fc8ff;border-radius:10px;padding:2px 14px;box-shadow:0 3px 0 #0a1a44}
-.brand .svc{font-weight:600;font-size:14px;color:#cfe0ff;margin-top:4px}
-.call{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;
- background:linear-gradient(180deg,#ff9a33,#ff6a00);border-radius:40px;padding:8px 20px 8px 10px;min-height:52px;box-shadow:0 4px 0 #a84400,0 8px 22px rgba(255,122,0,.35)}
-.call span.ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#0a1a44}
-.call small{display:block;font-size:13px;font-weight:700;letter-spacing:.3px;opacity:.95;line-height:1}
-.badge{position:relative;z-index:1;display:flex;align-items:center;gap:10px;max-width:1100px;margin:16px auto 0;padding:0 16px}
-.badge b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;letter-spacing:.5px}
+.hero{position:relative;overflow:hidden;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 22px;background:#17191e}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+ background:repeating-linear-gradient(115deg,transparent 0 22px,#fff 22px 30px,transparent 30px 44px),repeating-linear-gradient(65deg,transparent 0 22px,#fff 22px 30px,transparent 30px 44px)}
+.hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;z-index:2;background:repeating-linear-gradient(90deg,var(--orange) 0 26px,#17191e 26px 34px)}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.hero img{display:block;width:min(560px,100%);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.badge{position:relative;z-index:1;display:flex;align-items:center;gap:12px;max-width:1100px;margin:8px auto 0;padding:0 16px;width:100%}
+.badge b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;letter-spacing:.5px;white-space:nowrap}
 .badge i{flex:1;height:3px;background:linear-gradient(90deg,var(--orange),transparent);border-radius:3px}
+.badge span{font-size:12px;font-weight:700;color:#17191e;background:var(--lime);border-radius:20px;padding:3px 10px;white-space:nowrap}
 </style>
 <header class="hero">
 <div class="wrap">
-<div class="brand">
-<h1>Baton Rouge</h1>
-<span class="tag">Mobile Tires Service</span>
-<span class="svc">Llantas · Balanceo · Frenos · Asistencia vial</span>
+<img src="logo.webp" width="900" height="342" alt="Baton Rouge Mobile Tires Service">
 </div>
-<a class="call" href="tel:+12259362521"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ff8a1a" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></span><span><small>¡Llámanos ya!</small>225-936-2521</span></a>
-</div>
-<div class="badge"><b>Cotizador</b><i></i></div>
+<div class="badge"><b>Cotizador</b><i></i><span>Solo para el dueño</span></div>
 </header>
 
 <!-- ============ CALCULADORA ============ -->
 <style>
 #vC main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px 0 32px;margin-top:-6px}
 @media(max-width:760px){#vC main{grid-template-columns:minmax(0,1fr)}}
-.card{align-self:start;background:var(--card);border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(10,26,68,.10);border-top:5px solid var(--blue)}
+.card{align-self:start;background:var(--card);border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(0,0,0,.07);border-top:5px solid var(--orange)}
 .card h2{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;color:var(--ink);display:flex;align-items:center;gap:8px}
 .card h2::before{content:"";width:10px;height:22px;border-radius:3px;background:var(--orange);transform:skewX(-15deg)}
 #vC fieldset{border:0;margin:0;padding:0}
 #vC label{display:block;font-weight:700;font-size:15px;margin:16px 0 6px;color:var(--ink)}
 .hint{font-weight:500;color:var(--mute);font-size:13px}
 #vC input[type=number]{width:100%;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:24px;padding:8px 14px;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--field);transition:border-color .15s}
-#vC input[type=number]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,86,224,.18)}
+#vC input[type=number]:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,122,0,.18)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg input{position:absolute;opacity:0}
 #vC .seg label{margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;min-height:54px;cursor:pointer;font-size:17px;font-weight:700;border:2px solid var(--line);border-radius:12px;background:var(--field)}
 .seg svg{width:22px;height:22px}
 #dia:checked+label{background:linear-gradient(180deg,#ff9a33,#ff6a00);border-color:#ff6a00;color:#fff;box-shadow:0 3px 0 #a84400}
-#noche:checked+label{background:linear-gradient(180deg,#1f56e0,#0a1a44);border-color:#0a1a44;color:#fff;box-shadow:0 3px 0 #050d24}
-.seg input:focus-visible+label{outline:3px solid var(--sky);outline-offset:2px}
+#noche:checked+label{background:linear-gradient(180deg,#34373f,#17191e);border-color:light-dark(#17191e,var(--orange));color:#fff;box-shadow:0 3px 0 #000}
+.seg input:focus-visible+label{outline:3px solid var(--orange);outline-offset:2px}
 .chk{display:flex;gap:10px;align-items:center;margin-top:10px}
-.chk input{width:22px;height:22px;accent-color:var(--blue)}
+.chk input{width:22px;height:22px;accent-color:var(--orange)}
 #vC .chk label{margin:0;font-weight:600}
 .step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
-.step button{font:inherit;font-size:26px;font-weight:700;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;box-shadow:0 3px 0 #0a1a44}
-.step button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a1a44}
+.step button{font:inherit;font-size:26px;font-weight:700;border:0;border-radius:12px;background:#17191e;color:#fff;cursor:pointer;box-shadow:0 3px 0 #000}
+.step button:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
 #vC .step input{text-align:center}
 details{margin-top:22px;border-top:2px dashed var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:light-dark(var(--blue),var(--sky));font-family:"Barlow Condensed",sans-serif;font-size:19px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:light-dark(#c85f00,var(--orange2));font-family:"Barlow Condensed",sans-serif;font-size:19px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
 #vC .grid2 input{font-size:20px;min-height:46px}
 /* resultado: siempre azul marino */
-.res{--mute:#a9b9dd;--line:rgba(255,255,255,.14);color:#fff;border-radius:18px;padding:0 20px 20px;align-self:start;overflow:hidden;position:relative;
- background:linear-gradient(180deg,#102a6b 0,#0a1a44 260px,#081538 100%);box-shadow:0 14px 34px rgba(10,26,68,.35)}
-.res .tread{margin:0 -20px 16px;height:16px;background:repeating-linear-gradient(115deg,#0a1a44 0 10px,#1f56e0 10px 16px,#0a1a44 16px 22px),#0a1a44;border-bottom:3px solid var(--orange)}
-.res .hint{color:#a9b9dd}
+.res{--mute:#a3a7ae;--line:rgba(255,255,255,.14);color:#fff;border-radius:18px;padding:0 20px 20px;align-self:start;overflow:hidden;position:relative;
+ background:#17191e;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.res .tread{margin:0 -20px 16px;height:16px;background:repeating-linear-gradient(115deg,#17191e 0 10px,#3a3d45 10px 16px,#17191e 16px 22px);border-bottom:3px solid var(--orange)}
+.res .hint{color:#a3a7ae}
 .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:clamp(54px,13vw,76px);line-height:1;margin:4px 0 2px;color:var(--orange);text-shadow:0 3px 0 rgba(0,0,0,.25)}
 .lab{font-size:14px;color:var(--mute);font-weight:600}
-.night{display:none;background:#fff;color:#0a1a44;font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
+.night{display:none;background:var(--lime);color:#17191e;font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;margin-left:6px;vertical-align:middle}
 .res.isn .night{display:inline-block}
 .rows{margin-top:16px;border-top:1px solid var(--line)}
 .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -112,7 +98,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 .split{margin-top:20px}
 .sbar{display:flex;height:18px;border-radius:9px;overflow:hidden;background:var(--line)}
 .sbar i{display:block;height:100%}
-.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:#dbe5ff}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:13px;color:#e4e5e8}
 .leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .libre{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:4px 14px 6px;margin-top:20px}
 .libre .row{padding:8px 0;font-size:15px}
@@ -121,9 +107,9 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 .gan{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:linear-gradient(180deg,#ff9a33,#ff6a00);box-shadow:0 4px 0 #a84400}
 .gan span{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:21px;color:#fff}
 .gan strong{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:34px;color:#fff;font-variant-numeric:tabular-nums}
-#ganNota{color:#cbd7f5}
+#ganNota{color:#c9cbd0}
 .btn{margin-top:14px;width:100%;min-height:52px;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:12px;cursor:pointer}
-.btn.p{background:#fff;color:#0a1a44;box-shadow:0 3px 0 #9fb0d6}
+.btn.p{background:#fff;color:#17191e;box-shadow:0 3px 0 #8a8d94}
 .btn.p:active{transform:translateY(2px)}
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 26px}
 .foot b{color:var(--ink)}
@@ -138,9 +124,14 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <input type="radio" name="turno" id="noche" value="noche"><label for="noche"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>Noche</label>
 </div>
 
-<label for="millas">Millas hasta el cliente <span class="hint">(solo ida)</span></label>
+<label for="millas">Millas del viaje</label>
 <input type="number" id="millas" inputmode="decimal" min="0" step="0.1" value="15">
-<div class="chk"><input type="checkbox" id="ida" checked><label for="ida">Contar ida y vuelta (×2)</label></div>
+<p class="q" id="qRt">¿Estas millas ya incluyen la ida y la vuelta?</p>
+<div class="seg rt" role="radiogroup" aria-labelledby="qRt">
+<input type="radio" name="rt" id="rtSi" value="si"><label for="rtSi">Sí</label>
+<input type="radio" name="rt" id="rtNo" value="no" checked><label for="rtNo">No</label>
+</div>
+<p class="hint" id="rtNota"></p>
 
 <label for="cant">Cantidad de llantas</label>
 <div class="step">
@@ -192,8 +183,13 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <button class="btn p" id="copiarC" type="button">Copiar cotización</button>
 </section>
 </main></div></section>
-<p class="foot"><b>Baton Rouge Mobile Tires Service</b> · Servicio a domicilio · 225-936-2521</p>
+<p class="foot"><b>Baton Rouge Mobile Tires Service</b> · Cotizador interno</p>
 
+<style>
+.q{margin:12px 0 6px;font-weight:700;font-size:15px}
+#rtNota{margin:6px 0 0}
+#vC #rtSi:checked+label,#vC #rtNo:checked+label{background:linear-gradient(180deg,#ff9a33,#ff6a00);border-color:#ff6a00;color:#fff;box-shadow:0 3px 0 #a84400}
+</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -203,12 +199,13 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch
 async function copy(btn,text,label){try{await navigator.clipboard.writeText(text);btn.textContent='Copiado ✓'}catch(e){btn.textContent='No se pudo copiar'}setTimeout(()=>btn.textContent=label,1800)}
 
 /* ---------- calculadora ---------- */
-const cFields=['millas','ida','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','tEst','tPar','dia','noche'];
+const cFields=['millas','rtSi','rtNo','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','tEst','tPar','dia','noche'];
 const n=id=>Math.max(0,parseFloat($(id).value)||0);
 let Q={},quoteTxt='';
 function calc(){
  const noche=$('noche').checked,mult=noche?Math.max(1,n('mult')):1;
- const millas=n('millas')*($('ida').checked?2:1);
+ const millas=n('millas')*($('rtNo').checked?2:1);
+ $('rtNota').textContent=$('rtNo').checked?`Se cuentan ${n('millas')} de ida + ${n('millas')} de vuelta = ${millas.toFixed(1)} millas.`:`Se cuentan ${millas.toFixed(1)} millas, tal como las escribiste.`;
  const cant=Math.round(n('cant')),costo=n('costo');
  const r2=x=>Math.round(x*100)/100;
  const pLl=r2(costo*(1+n('markup')/100)),llantas=r2(pLl*cant);
@@ -236,7 +233,7 @@ function calc(){
   `<div class="row sub"><span>Tax estatal Louisiana · ${rE}%</span><span>${m(txE)}</span></div>`+
   `<div class="row sub"><span>Tax de parroquia · ${rP}%</span><span>${m(txP)}</span></div>`+
   `<div class="row"><span>Total de taxes · ${+(rE+rP).toFixed(3)}%</span><span>${m(taxes)}</span></div>`;
- const parts=[['Taxes',taxes,'#8ea0c8'],['Costo de llantas',costoLl,'#3b82f6'],['Diésel',gasC,'#7dd3fc'],['Fondo de la van',desg+mant,'#c7d2fe'],['Ganancia libre',Math.max(0,gan),'#ff7a00']];
+ const parts=[['Taxes',taxes,'#6b7079'],['Costo de llantas',costoLl,'#e5e6e8'],['Diésel',gasC,'#9da1a8'],['Fondo de la van',desg+mant,'#b8e62e'],['Ganancia libre',Math.max(0,gan),'#ff7a00']];
  const sum=parts.reduce((s,p)=>s+p[1],0)||1;
  $('sbar').innerHTML=parts.map(p=>`<i style="width:${p[1]/sum*100}%;background:${p[2]}"></i>`).join('');
  $('leg').innerHTML=parts.map(p=>`<span><b style="background:${p[2]}"></b>${p[0]} ${m(p[1])}</span>`).join('');
@@ -248,7 +245,7 @@ function calc(){
   ['Fondo de la van','Desgaste + mantenimiento; se guarda para aceite, frenos y piezas',desg+mant,'minus']
  ];
  $('libre').innerHTML=libre.map(([a,b,c,k])=>`<div class="row ${k}"><span>${a}<small>${b}</small></span><span>${m(c)}</span></div>`).join('');
- $('gan').textContent=m(gan);$('gan').style.color=gan<0?'#0a1a44':'';
+ $('gan').textContent=m(gan);$('gan').style.color=gan<0?'#17191e':'';
  const ganLl=llantas-costoLl;
  $('ganNota').textContent=gan<0?'Ojo: con estos números el servicio pierde dinero.':`Sale de ${m(ganLl)} de ganancia en las llantas (lo que se cobró de más sobre su costo) + ${m(mano)} de mano de obra.`;
  quoteTxt=`Cotización - Baton Rouge Mobile Tires Service\nTel: 225-936-2521\nLlantas (${cant} × ${m(pLl)}): ${m(llantas)}\nMano de obra${noche?' (noche)':''}: ${m(mano)}\nCargo por servicio: ${m(serv)}\nSubtotal: ${m(subtotal)}\nTax estatal (${rE}%): ${m(txE)}\nTax parroquia (${rP}%): ${m(txP)}\nTotal: ${m(total)}`;

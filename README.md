@@ -13,6 +13,7 @@ App para cotizar un servicio. Escribes las millas, las llantas, la mano de obra 
 | `sw.js` | El "service worker": guarda la app en el teléfono para que abra sin internet |
 | `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | Íconos para Android |
 | `icon-180.png` | Ícono para iPhone |
+| `logo.webp` | El logo de la empresa que sale arriba |
 | `README.md` | Estas instrucciones |
 
 Todos los archivos tienen que quedar sueltos en la **raíz** del repositorio, no dentro de otra carpeta.
@@ -30,7 +31,7 @@ Todos los archivos tienen que quedar sueltos en la **raíz** del repositorio, no
 
 ### 2. Sube los archivos
 1. En la página del repositorio nuevo, toca el link **uploading an existing file**.
-2. Arrastra **todos** los archivos de esta carpeta (son 8 archivos).
+2. Arrastra **todos** los archivos de esta carpeta (son 9 archivos).
 3. Abajo, en "Commit changes", toca **Commit changes**.
 
 ### 3. Activa GitHub Pages
@@ -75,7 +76,7 @@ Después de abrirla una vez con internet, funciona aunque no haya señal.
 | **Tax estatal** | subtotal × 5% | 5% |
 | **Tax de parroquia** | subtotal × 5.5% | 5.5% |
 
-Las millas se cuentan de ida y vuelta (×2), a menos que se desmarque esa casilla.
+La app pregunta si las millas ya incluyen la ida y la vuelta: si dices **Sí**, se usan tal cual; si dices **No**, se multiplican ×2.
 Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los recuerda.
 
 ---
@@ -83,7 +84,7 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Cómo cambiar algo más adelante
 
 1. En GitHub, abre `index.html`, toca el lápiz (✏️ Edit), haz el cambio y toca **Commit changes**.
-2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v4`; la próxima sería `brmts-cotizar-v5`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
+2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v5`; la próxima sería `brmts-cotizar-v6`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
 3. En 1 o 2 minutos el link ya tiene la versión nueva. Los teléfonos la bajan la próxima vez que abran la app con internet.
 
 ---

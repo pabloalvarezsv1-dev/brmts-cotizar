@@ -1,13 +1,13 @@
 {
   "name": "BR Mobile Tires – Cotizar",
   "short_name": "BR Cotizar",
-  "description": "Calculadora de cotizaciones del servicio móvil de llantas.",
+  "description": "Cotizador interno de Baton Rouge Mobile Tires Service.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#0a1a44",
+  "background_color": "#17191e",
+  "theme_color": "#17191e",
   "lang": "es",
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
