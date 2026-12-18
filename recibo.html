@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BR Tires Recibo</title>
+<meta name="claude:search" content="Recibo simple y profesional en inglés (receipt) para Baton Rouge Mobile Tires Service, con formulario en español, con el logo de la empresa arriba. El dueño llena los datos del cliente y el costo de servicio, y el recibo suma el tax estatal de Louisiana y el de parroquia y muestra el total, listo para mandar al cliente como captura o texto. Diseño sobrio tipo factura, blanco con azul marino y líneas finas.">
+<meta name="theme-color" content="#0f2a5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BR Recibo">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#1d4ed8;--deep:#0f2a5c;--lime:#b8e62e;--paper:#fff;--pink:#111827;--pmute:#5b6475;--pline:#e3e7ef;
+--bg:light-dark(#eef2f8,#0d1220);--card:light-dark(#fff,#161d2e);--ink:light-dark(#111827,#eef2fa);--mute:light-dark(#5b6475,#a3adc2);--line:light-dark(#dbe1ec,#2a3349);--field:light-dark(#f7f9fc,#10172a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{margin:0;line-height:1.05}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--deep);color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 12px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;min-height:32px;color:#cfe0ff;font-weight:600;font-size:14px;text-decoration:none}
+body.view .back{display:none}
+.top h1{font-weight:700;font-size:20px;letter-spacing:-.2px}
+.top span{font-size:13px;font-weight:600;opacity:.85}
+.modes{display:flex;background:rgba(255,255,255,.12);border-radius:12px;padding:3px}
+.modes button{font:inherit;font-weight:700;font-size:15px;color:#fff;background:none;border:0;border-radius:9px;padding:8px 16px;min-height:44px;cursor:pointer}
+.modes button[aria-pressed=true]{background:#fff;color:var(--deep)}
+</style>
+<header class="top"><div class="wrap">
+<div><a class="back" href="index.html">← Cotizar</a><h1>Recibo</h1></div>
+<div class="modes" role="group" aria-label="Vista">
+<button type="button" id="mEdit" aria-pressed="true">Llenar</button>
+<button type="button" id="mView" aria-pressed="false">Ver recibo</button>
+</div>
+</div></header>
+
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;padding:20px 0 28px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+body.view main{grid-template-columns:minmax(0,1fr)}
+body.view #form{display:none}
+body.view .paperwrap{max-width:640px;margin:0 auto;width:100%}
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 1px 0 var(--line),0 10px 26px rgba(11,58,158,.08)}
+.card h2{font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.9px;margin:4px 0 6px;color:var(--mute)}
+.card h2:not(:first-child){margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.f{display:block;margin-top:10px}
+.f>span{display:block;font-size:14px;font-weight:600;margin-bottom:5px}
+.f>span em{font-style:normal;font-weight:500;color:var(--mute)}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.f textarea{min-height:70px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,101,232,.15)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.veh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:0 10px}
+@media(max-width:400px){.veh{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.veh .f:first-child{grid-column:1/-1}}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:14px;bottom:13px;font-weight:700;color:var(--mute);font-size:20px}
+#sub{padding-left:30px;font-weight:600;font-size:22px;min-height:54px;font-variant-numeric:tabular-nums}
+.tip{font-size:13px;color:var(--mute);margin:6px 0 0}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.btn{font:inherit;font-weight:600;font-size:16px;min-height:50px;border-radius:8px;border:0;cursor:pointer}
+.btn.p{background:var(--deep);color:#fff}
+.btn.s{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.btn.w{grid-column:1/-1}
+</style>
+<div class="wrap"><main>
+<form class="card" id="form" onsubmit="return false">
+<h2>Recibo</h2>
+<label class="f"><span>Fecha</span><input id="fecha" type="date"></label>
+
+<h2>Cliente</h2>
+<label class="f"><span>Nombre</span><input id="cli" autocomplete="off" placeholder="Nombre y apellido"></label>
+<label class="f"><span>Teléfono</span><input id="tel" inputmode="tel" autocomplete="off" placeholder="(225) 000-0000"></label>
+<label class="f"><span>Dirección del servicio</span><input id="dir" autocomplete="off" placeholder="Dónde se hizo el trabajo"></label>
+
+<h2>Vehículo <em style="font-style:normal;text-transform:none;letter-spacing:0;font-weight:500">(opcional)</em></h2>
+<div class="veh">
+<label class="f"><span>Año</span><select id="vAno"><option value="">—</option></select></label>
+<label class="f"><span>Marca</span><input id="vMarca" list="marcas" autocomplete="off" placeholder="Ej. Toyota"></label>
+<label class="f"><span>Modelo</span><input id="vModelo" autocomplete="off" placeholder="Ej. Camry"></label>
+</div>
+<datalist id="marcas"></datalist>
+
+<h2>Servicio</h2>
+<label class="f"><span>Descripción <em>(opcional; sale en el recibo tal como la escribas, mejor en inglés)</em></span><textarea id="desc" placeholder="Ej. 2 used tires 215/55R17, mounting and balancing"></textarea></label>
+<label class="f money"><span>Costo de servicio <em>(el subtotal del cotizador)</em></span><input id="sub" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00"></label>
+<p class="tip" id="subTip">Escribe el <b>Subtotal</b> que te dio el cotizador, antes de taxes. El recibo suma los taxes solo.</p>
+<div class="g2">
+<label class="f"><span>Forma de pago</span><select id="pago"><option>Efectivo</option><option>Tarjeta</option><option>Zelle</option><option>Cash App</option><option>Cheque</option></select></label>
+<label class="f"><span>Estado</span><select id="estado"><option>Pagado</option><option>Pendiente</option></select></label>
+</div>
+
+<details class="f" style="margin-top:18px">
+<summary style="cursor:pointer;font-weight:700;color:light-dark(var(--blue),#7fb0ff);min-height:44px;display:flex;align-items:center">Datos del negocio y taxes (se guardan)</summary>
+<label class="f"><span>Teléfono del negocio</span><input id="bTel" value="225-936-2521"></label>
+<label class="f"><span>Dirección del negocio</span><input id="bDir" value="4682 Yvonne Dr, Baker, LA 70714"></label>
+<label class="f"><span>Correo <em>(opcional)</em></span><input id="bMail" type="email" placeholder="correo@ejemplo.com"></label>
+<div class="g2">
+<label class="f"><span>Tax estatal %</span><input id="rEst" type="number" inputmode="decimal" step="0.01" value="5"></label>
+<label class="f"><span>Tax parroquia %</span><input id="rPar" type="number" inputmode="decimal" step="0.01" value="5.5"></label>
+</div>
+</details>
+
+<div class="acts">
+<button type="button" class="btn p w" id="ver">Ver recibo y enviar PDF</button>
+<button type="button" class="btn s" id="copiar">Copiar como texto</button>
+<button type="button" class="btn s" id="nuevo">Nuevo recibo</button>
+</div>
+</form>
+
+<style>
+.paperwrap{position:sticky;top:12px}
+@media(max-width:820px){.paperwrap{position:static}}
+.paper{background:var(--paper);color:var(--pink);border-radius:4px;border:1px solid #dfe3ea;box-shadow:0 12px 30px rgba(15,42,92,.10);overflow:hidden;color-scheme:light}
+.paper .band{height:4px;background:var(--deep)}
+.phead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding:26px 28px 18px}
+@media(max-width:480px){.phead{gap:10px;padding:16px 16px 10px}.phead img{max-width:150px}}
+.phead img{display:block;width:100%;max-width:190px;height:auto}
+.biz{font-size:12.5px;color:var(--pmute);line-height:1.55;text-align:right}
+@media(max-width:480px){.biz{font-size:11px;line-height:1.45}.biz b{font-size:12px}}
+.biz b{display:block;color:var(--pink);font-size:14px;font-weight:600}
+.ttl{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin:0 28px;padding:16px 0;border-top:1px solid var(--pline);border-bottom:1px solid var(--pline)}
+.ttl h3{font-weight:600;font-size:22px;letter-spacing:4px;color:var(--deep)}
+.ttl dl{display:grid;grid-template-columns:auto auto;gap:2px 14px;margin:0;font-size:13px}
+.ttl dt{color:var(--pmute)}.ttl dd{margin:0;font-weight:600;text-align:right}
+.to{padding:18px 28px 6px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.lbl{font-size:11px;font-weight:600;color:var(--pmute);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.to .who{font-size:14px;line-height:1.55;color:#374151}
+.to .who b{font-size:15px;font-weight:600;color:var(--pink)}
+.stamp{align-self:start;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:3px 8px;margin-top:18px}
+.stamp.paid{color:var(--deep);background:#f3f5f9}.stamp.pend{color:#6b7280;background:#f6f7f9;border-style:dashed}
+.items{margin:14px 28px 0}
+.items .hd,.items .ln{display:flex;justify-content:space-between;gap:12px}
+.items .hd{font-size:11px;font-weight:600;color:var(--pmute);text-transform:uppercase;letter-spacing:1px;padding:9px 12px;background:#f6f7f9;border-top:1px solid var(--pline);border-bottom:1px solid var(--pline)}
+.items .ln{padding:14px 12px;border-bottom:1px solid var(--pline)}
+.items .ln b{display:block;font-size:14.5px;font-weight:600}
+.items .ln small{display:block;color:var(--pmute);font-size:13px;white-space:pre-line}
+.amt{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;flex:none}
+.sums{margin:8px 28px 0 auto;padding:0 12px;width:min(320px,calc(100% - 56px))}
+.sums div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px}
+.sums .t{color:var(--pmute)}
+.sums .tot{margin-top:8px;padding:12px 0 0;border-top:2px solid var(--pink);align-items:baseline}
+.sums .tot span:first-child{font-weight:600;font-size:13px;letter-spacing:1.5px}
+.sums .tot span:last-child{font-weight:700;font-size:24px;color:var(--deep);font-variant-numeric:tabular-nums}
+.pfoot{margin:26px 28px 0;padding:14px 0 24px;border-top:1px solid var(--pline);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--pmute)}
+.pfoot b{color:var(--pink);font-weight:600}
+.thanks{font-weight:500;font-size:12.5px;color:var(--pmute)}
+.hintv{font-size:13px;color:var(--mute);text-align:center;margin:10px 0 0}
+@media(max-width:480px){
+ .ttl{margin:0 16px;padding:10px 0}.ttl h3{font-size:18px;letter-spacing:3px}.ttl dl{font-size:12px}
+ .to{padding:12px 16px 2px}.to .who{font-size:13px;line-height:1.45}.to .who b{font-size:14px}.stamp{margin-top:14px}
+ .items{margin:10px 16px 0}.items .hd{padding:7px 10px}.items .ln{padding:10px}.items .ln b{font-size:13.5px}.items .ln small{font-size:12px}
+ .sums{margin:4px 16px 0 auto;padding:0 10px;width:min(300px,calc(100% - 32px))}.sums div{padding:4px 0;font-size:13px}
+ .sums .tot{padding-top:8px;margin-top:6px}.sums .tot span:last-child{font-size:21px}
+ .pfoot{margin:14px 16px 0;padding:10px 0 14px;font-size:11.5px}.thanks{font-size:11.5px}
+}
+/* vista de recibo: todo en una pantalla + barra para enviar */
+body.view .top{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}
+body.view .back{display:inline-flex;align-items:center;min-height:32px;color:#cfe0ff;font-weight:600;font-size:14px;text-decoration:none}
+body.view .back{display:none}
+.top h1{font-size:17px}body.view .top .wrap>div>span{display:none}
+body.view main{padding:12px 0 96px}
+body.view .hintv{display:none}
+.sendbar{display:none}
+body.view .sendbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--card);box-shadow:0 -6px 20px rgba(15,42,92,.12)}
+.sendbar .btn{margin:0}
+#pdfMsg{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--mute);text-align:center;min-height:1em}
+#pdfMsg:empty{display:none}
+</style>
+<div class="paperwrap">
+<article class="paper" id="paper" aria-label="Receipt" lang="en">
+<div class="band"></div>
+<div class="phead">
+<img src="logo.webp" width="900" height="342" alt="Baton Rouge Mobile Tires Service">
+<div class="biz"><b>Baton Rouge Mobile Tires Service</b><span id="pBiz"></span></div>
+</div>
+<div class="ttl"><h3>RECEIPT</h3><dl><dt>Date</dt><dd id="pFecha"></dd></dl></div>
+<div class="to">
+<div><div class="lbl">Bill to</div><div class="who" id="pCli"></div></div>
+<div class="stamp paid" id="pStamp">Paid</div>
+</div>
+<div class="items">
+<div class="hd"><span>Description</span><span>Amount</span></div>
+<div class="ln"><span><b>Service cost</b><small id="pDesc"></small></span><span class="amt" id="pSub"></span></div>
+</div>
+<div class="sums">
+<div><span>Subtotal</span><span class="amt" id="pSub2"></span></div>
+<div class="t"><span id="lEst"></span><span class="amt" id="pEst"></span></div>
+<div class="t"><span id="lPar"></span><span class="amt" id="pPar"></span></div>
+<div class="tot"><span>TOTAL</span><span id="pTot"></span></div>
+</div>
+<div class="pfoot"><span>Payment method: <b id="pPago"></b></span><span class="thanks">Thank you for your business.</span></div>
+</article>
+<p class="hintv" id="hintv">El cliente lo ve en inglés. Tócale "Ver recibo y enviar PDF" para mandárselo.</p>
+</div>
+<div class="sendbar" role="group" aria-label="Enviar recibo">
+<button type="button" class="btn p" id="pdfBtn" disabled>Preparando PDF…</button>
+<button type="button" class="btn s" id="editar">Editar</button>
+<p id="pdfMsg" aria-live="polite"></p>
+</div>
+</main></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const r2=x=>Math.round(x*100)/100;
+const m=x=>'$'+x.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const hoy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmtFecha=v=>{if(!v)return '';const [y,mo,d]=v.split('-').map(Number);return new Date(y,mo-1,d).toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})};
+const PAY={'Efectivo':'Cash','Tarjeta':'Card','Zelle':'Zelle','Cash App':'Cash App','Cheque':'Check'};
+const F=['fecha','cli','tel','vAno','vMarca','vModelo','dir','desc','sub','pago','estado','bTel','bDir','bMail','rEst','rPar'];
+const BIZ=['bTel','bDir','bMail','rEst','rPar'];
+let txt='';
+function calc(){
+ const v=k=>$(k).value.trim();
+ const sub=r2(Math.max(0,parseFloat($('sub').value)||0));
+ const rE=parseFloat($('rEst').value)||0,rP=parseFloat($('rPar').value)||0;
+ const tE=r2(sub*rE/100),tP=r2(sub*rP/100),tot=r2(sub+tE+tP);
+ $('pBiz').innerHTML='';
+ [...(v('bDir').includes(',')?[v('bDir').slice(0,v('bDir').indexOf(',')),v('bDir').slice(v('bDir').indexOf(',')+1).trim()]:[v('bDir')]),v('bTel')&&('Phone '+v('bTel')),v('bMail')].filter(Boolean).forEach(t=>{const s=document.createElement('span');s.style.display='block';s.textContent=t;$('pBiz').appendChild(s)});
+ const veh=[v('vAno'),v('vMarca'),v('vModelo')].filter(Boolean).join(' ');
+ $('pFecha').textContent=fmtFecha($('fecha').value)||'—';
+ const who=$('pCli');who.innerHTML='';
+ const lines=[[v('cli')||'Customer name',true],[v('tel')],[v('dir')],[veh&&('Vehicle: '+veh)]].filter(l=>l[0]);
+ lines.forEach(([t,b])=>{const e=document.createElement(b?'b':'span');e.textContent=t;e.style.display='block';if(b&&!v('cli'))e.style.color='#9aa3b5';who.appendChild(e)});
+ $('pDesc').textContent=v('desc');
+ const pend=$('estado').value==='Pendiente';$('pStamp').textContent=pend?'Pending':'Paid';$('pStamp').className='stamp '+(pend?'pend':'paid');
+ $('pSub').textContent=m(sub);$('pSub2').textContent=m(sub);
+ $('lEst').textContent=`Louisiana state tax (${rE}%)`;$('pEst').textContent=m(tE);
+ $('lPar').textContent=`Parish tax (${rP}%)`;$('pPar').textContent=m(tP);
+ $('pTot').textContent=m(tot);const pay=PAY[$('pago').value]||$('pago').value;$('pPago').textContent=pay;
+ txt=[
+  ['BATON ROUGE MOBILE TIRES SERVICE',v('bDir'),v('bTel')&&('Phone '+v('bTel')),v('bMail')],
+  ['RECEIPT',`Date: ${fmtFecha($('fecha').value)}`],
+  [`Bill to: ${v('cli')}`,v('tel')&&`Phone: ${v('tel')}`,v('dir')&&`Address: ${v('dir')}`,veh&&`Vehicle: ${veh}`],
+  [`Service cost: ${m(sub)}`,v('desc')&&`  (${v('desc')})`,`Subtotal: ${m(sub)}`,`Louisiana state tax (${rE}%): ${m(tE)}`,`Parish tax (${rP}%): ${m(tP)}`,`TOTAL: ${m(tot)}`],
+  [`Payment method: ${pay} · ${$('estado').value==='Pendiente'?'Pending':'Paid'}`],
+  ['Thank you for your business.']
+ ].map(sec=>sec.filter(Boolean).join('\n')).join('\n\n');
+ store.set('brmts-recibo2',Object.fromEntries(F.map(k=>[k,$(k).value])));
+}
+function load(s){if(s)for(const k in s)if($(k)&&s[k]!=null)$(k).value=s[k]}
+document.addEventListener('input',calc);document.addEventListener('change',calc);
+function fit(){const p=$('paper');p.style.zoom='';if(!document.body.classList.contains('view'))return;
+ const top=document.querySelector('.top').offsetHeight,bar=document.querySelector('.sendbar').offsetHeight;
+ const avail=innerHeight-top-bar-24,h=p.offsetHeight;if(h>avail)p.style.zoom=Math.max(.6,avail/h).toFixed(3)}
+addEventListener('resize',fit);
+/* ---------- PDF ---------- */
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+let libsP=null,pdfFile=null,pdfJob=0;
+function loadLibs(){if(libsP)return libsP;libsP=Promise.all(LIBS.map(src=>new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{libsP=null;bad(new Error('lib'))};document.head.appendChild(s)})));return libsP}
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+async function makePdf(){
+ const job=++pdfJob;pdfFile=null;const b=$('pdfBtn');b.disabled=true;b.textContent='Preparando PDF…';$('pdfMsg').textContent='';
+ try{
+  await loadLibs();await document.fonts?.ready;
+  const p=$('paper'),z=p.style.zoom;p.style.zoom='';
+  const c=await html2canvas(p,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
+  p.style.zoom=z;
+  if(job!==pdfJob)return;
+  const {jsPDF}=window.jspdf;const W=297.6,H=W*c.height/c.width;
+  const doc=new jsPDF({unit:'pt',format:[W,H],orientation:H>W?'portrait':'landscape',compress:true});
+  doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H);
+  doc.setProperties({title:`Receipt ${$('fecha').value}`,author:'Baton Rouge Mobile Tires Service'});
+  const name=`Receipt-${$('fecha').value||'BRMTS'}${$('cli').value.trim()?'-'+slug($('cli').value):''}.pdf`;
+  pdfFile=new File([doc.output('blob')],name,{type:'application/pdf'});
+  b.disabled=false;b.textContent='Enviar PDF';
+ }catch(e){if(job!==pdfJob)return;b.disabled=false;b.textContent='Reintentar PDF';$('pdfMsg').textContent='No se pudo preparar el PDF. Revisa que haya internet la primera vez.';}
+}
+let dl=null;try{window.claude?.use?.('downloads')?.then(d=>{dl=d}).catch(()=>{})}catch(e){}
+$('pdfBtn').addEventListener('click',async()=>{
+ if(!pdfFile){makePdf();return}
+ if(dl){try{await dl.save({filename:pdfFile.name,data:pdfFile});$('pdfMsg').textContent='Listo: se guardó '+pdfFile.name+'.'}catch(e){if(e&&e.code==='declined')return;$('pdfMsg').textContent='No se pudo guardar el PDF aquí.'}return}
+ const data={files:[pdfFile],title:pdfFile.name};
+ try{
+  if(navigator.canShare&&navigator.canShare(data)){await navigator.share(data);$('pdfMsg').textContent='Listo.';return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(pdfFile),a=document.createElement('a');a.href=u;a.download=pdfFile.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  $('pdfMsg').textContent='Se descargó '+pdfFile.name+'. Mándalo desde tus archivos.'}catch(e){$('pdfMsg').textContent='Este navegador no deja compartir ni descargar el PDF aquí.'}
+});
+function mode(view){document.body.classList.toggle('view',view);$('mEdit').setAttribute('aria-pressed',!view);$('mView').setAttribute('aria-pressed',view);scrollTo(0,0);fit();if(view)makePdf();else pdfJob++}
+$('editar').addEventListener('click',()=>mode(false));
+setTimeout(()=>loadLibs().catch(()=>{}),1500);
+$('mEdit').addEventListener('click',()=>mode(false));$('mView').addEventListener('click',()=>mode(true));$('ver').addEventListener('click',()=>mode(true));
+$('copiar').addEventListener('click',async()=>{const b=$('copiar');try{await navigator.clipboard.writeText(txt);b.textContent='Copiado ✓'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar como texto',1800)});
+let pend=false;
+$('nuevo').addEventListener('click',()=>{const b=$('nuevo');
+ if(!pend){pend=true;b.textContent='Toca otra vez para borrar';setTimeout(()=>{pend=false;b.textContent='Nuevo recibo'},2500);return}
+ pend=false;b.textContent='Nuevo recibo';
+ ['cli','tel','vAno','vMarca','vModelo','dir','desc','sub'].forEach(k=>$(k).value='');$('pago').selectedIndex=0;$('estado').selectedIndex=0;
+ $('fecha').value=hoy();calc();$('cli').focus()});
+$('fecha').value=hoy();
+{const y=new Date().getFullYear()+1;let o='';for(let a=y;a>=1980;a--)o+=`<option>${a}</option>`;$('vAno').insertAdjacentHTML('beforeend',o);
+ $('marcas').innerHTML=['Acura','Audi','BMW','Buick','Cadillac','Chevrolet','Chrysler','Dodge','Ford','GMC','Honda','Hyundai','Infiniti','Jeep','Kia','Lexus','Lincoln','Mazda','Mercedes-Benz','Mitsubishi','Nissan','Ram','Subaru','Tesla','Toyota','Volkswagen','Volvo'].map(m=>`<option value="${m}">`).join('')}
+{const o=store.get('brmts-recibo2');if(o&&(!o.bDir||o.bDir==='Baton Rouge, LA'))o.bDir='4682 Yvonne Dr, Baker, LA 70714';load(o)}
+function handoff(){const h=store.get('brmts-handoff');if(!h||!(Date.now()-h.ts<3600e3))return false;
+ try{localStorage.removeItem('brmts-handoff')}catch(e){}
+ ['cli','tel','vAno','vMarca','vModelo','dir','desc'].forEach(k=>$(k).value='');$('pago').selectedIndex=0;$('estado').selectedIndex=0;$('fecha').value=hoy();
+ $('sub').value=(+h.sub).toFixed(2);if(h.desc)$('desc').value=h.desc;if(h.cli)$('cli').value=h.cli;
+ const t=$('subTip');t.innerHTML='';const b=document.createElement('b');b.textContent='Tomado de la cotización: '+m(+h.sub)+'. ';t.append(b,'Si necesitas, cámbialo aquí.');t.style.color='light-dark(#0f2a5c,#cfe0ff)';
+ return true}
+let handed=handoff();
+const h=window.claude?.hot;
+h?.snapshot?.(()=>Object.fromEntries(F.map(k=>[k,$(k).value])));
+const start=d=>{if(!handed&&d&&typeof d==='object'&&'fecha' in d)load(d);calc()};
+h?.ready?h.ready(start):start(h?.data??null);
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>

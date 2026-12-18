@@ -14,6 +14,7 @@ App para cotizar un servicio. Escribes las millas, las llantas, la mano de obra 
 | `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | Íconos para Android |
 | `icon-180.png` | Ícono para iPhone |
 | `logo.webp` | El logo de la empresa que sale arriba |
+| `recibo.html` | El recibo que se llena con el subtotal de la cotización |
 | `README.md` | Estas instrucciones |
 
 Todos los archivos tienen que quedar sueltos en la **raíz** del repositorio, no dentro de otra carpeta.
@@ -31,7 +32,7 @@ Todos los archivos tienen que quedar sueltos en la **raíz** del repositorio, no
 
 ### 2. Sube los archivos
 1. En la página del repositorio nuevo, toca el link **uploading an existing file**.
-2. Arrastra **todos** los archivos de esta carpeta (son 9 archivos).
+2. Arrastra **todos** los archivos de esta carpeta (son 10 archivos).
 3. Abajo, en "Commit changes", toca **Commit changes**.
 
 ### 3. Activa GitHub Pages
@@ -62,6 +63,16 @@ Después de abrirla una vez con internet, funciona aunque no haya señal.
 
 ---
 
+## Cotización en PDF y recibo
+
+Al final de la cotización hay tres botones:
+
+- **Hacer recibo con este subtotal →** abre `recibo.html` con el **Costo de servicio** ya puesto (el subtotal) y una descripción en inglés. El dueño llena los datos del cliente y, si quiere, cambia el monto. Con **Ver recibo y enviar PDF** se manda el recibo (en inglés) por mensaje.
+- **Crear PDF de la cotización** arma un *Estimate* en inglés para el cliente (sin datos internos). Se toca una vez para prepararlo y otra para enviarlo.
+- **Copiar cotización** copia el texto.
+
+El recibo vive dentro de esta misma app para que el subtotal pase bien en el iPhone.
+
 ## Cómo se calcula la cotización
 
 | Parte | Fórmula | Valor inicial |
@@ -84,7 +95,7 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Cómo cambiar algo más adelante
 
 1. En GitHub, abre `index.html`, toca el lápiz (✏️ Edit), haz el cambio y toca **Commit changes**.
-2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v5`; la próxima sería `brmts-cotizar-v6`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
+2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v6`; la próxima sería `brmts-cotizar-v7`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
 3. En 1 o 2 minutos el link ya tiene la versión nueva. Los teléfonos la bajan la próxima vez que abran la app con internet.
 
 ---

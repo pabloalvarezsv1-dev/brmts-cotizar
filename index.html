@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BR Tires Cotizar</title>
-<meta name="claude:search" content="Calculadora de cotizaciones para Baton Rouge Mobile Tires Service, un servicio móvil de llantas, balanceo, frenos y asistencia vial. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y diésel, el tax estatal y de parroquia, el total y la ganancia libre. Diseño color asfalto con naranja y el logo de la empresa arriba; es una herramienta interna para el dueño. Pregunta si las millas ya incluyen ida y vuelta.">
+<meta name="claude:search" content="Calculadora de cotizaciones para Baton Rouge Mobile Tires Service, un servicio móvil de llantas, balanceo, frenos y asistencia vial. Se ponen las millas, la cantidad de llantas, lo que costó cada una, la mano de obra y si es de día o de noche, y muestra el precio para el cliente con el cargo por servicio de la van desglosado en desgaste, mantenimiento y diésel, el tax estatal y de parroquia, el total y la ganancia libre. Diseño color asfalto con naranja y el logo de la empresa arriba; es una herramienta interna para el dueño. Pregunta si las millas ya incluyen ida y vuelta, crea un PDF de la cotización (estimate) para el cliente y pasa el subtotal a un recibo.">
 <meta name="theme-color" content="#17191e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--asph:#17191e;--asph2:#23262d;--orange:#ff7a00;--orange2:#ff9a33;--lime:#b8e62e;
 --bg:light-dark(#f2f2ef,#0e0f12);--card:light-dark(#fff,#1a1c21);--ink:light-dark(#17191e,#f1f1ee);--mute:light-dark(#5f646d,#a3a7ae);--line:light-dark(#dcddd8,#30333a);--field:light-dark(#f7f7f4,#121317)}
@@ -180,10 +180,59 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 </div>
 <div class="gan"><span>Ganancia libre</span><strong id="gan">$0</strong></div>
 <p class="hint" id="ganNota" style="margin:4px 0 0"></p>
-<button class="btn p" id="copiarC" type="button">Copiar cotización</button>
+<div class="send">
+<label class="qcli" for="qCli">Cliente <em>(opcional, sale en el PDF)</em></label>
+<input id="qCli" autocomplete="off" placeholder="Nombre del cliente">
+<button class="btn p" id="hacerRec" type="button">Hacer recibo con este subtotal →</button>
+<button class="btn s2" id="qPdf" type="button">Crear PDF de la cotización</button>
+<button class="btn s2" id="copiarC" type="button">Copiar cotización</button>
+<p id="qMsg" aria-live="polite"></p>
+</div>
 </section>
 </main></div></section>
 <p class="foot"><b>Baton Rouge Mobile Tires Service</b> · Cotizador interno</p>
+
+<style>
+.send{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:10px}
+#vC .qcli{font-weight:700;font-size:14px;color:#fff;margin:0}.qcli em{font-style:normal;font-weight:500;color:var(--mute)}
+#qCli{width:100%;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid #3a3d45;background:#0f1013;color:#fff;font:inherit;font-size:16px;margin-top:-4px}
+.send .btn{margin:0}
+.btn.s2{background:transparent;color:#fff;border:1px solid #4a4e57;box-shadow:none}
+#qMsg{margin:0;font-size:13px;color:var(--mute);text-align:center}#qMsg:empty{display:none}
+/* cotización para el cliente (fuera de pantalla; solo para el PDF) */
+#qPaper{position:fixed;left:-10000px;top:0;width:390px;background:#fff;color:#111827;font:14px/1.5 Inter,system-ui,sans-serif;color-scheme:light}
+.qp .band{height:4px;background:#0f2a5c}
+.qp .ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:16px 16px 10px}
+.qp .ph img{width:100%;max-width:150px;height:auto;display:block}
+.qp .bz{font-size:11px;line-height:1.45;color:#5b6475;text-align:right}.qp .bz b{display:block;color:#111827;font-size:12px;font-weight:600}
+.qp .tt{display:flex;justify-content:space-between;align-items:flex-end;margin:0 16px;padding:10px 0;border-top:1px solid #e3e7ef;border-bottom:1px solid #e3e7ef}
+.qp .tt h3{margin:0;font-weight:600;font-size:18px;letter-spacing:3px;color:#0f2a5c}
+.qp .tt span{font-size:12px;color:#5b6475}.qp .tt b{color:#111827;font-weight:600;margin-left:8px}
+.qp .to{padding:12px 16px 0;font-size:13px}.qp .lb{font-size:11px;font-weight:600;color:#5b6475;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.qp .to b{font-size:14px;font-weight:600}
+.qp .it{margin:12px 16px 0}.qp .hd,.qp .ln{display:flex;justify-content:space-between;gap:10px}
+.qp .hd{font-size:11px;font-weight:600;color:#5b6475;letter-spacing:1px;text-transform:uppercase;padding:7px 10px;background:#f6f7f9;border-top:1px solid #e3e7ef;border-bottom:1px solid #e3e7ef}
+.qp .ln{padding:10px;border-bottom:1px solid #e3e7ef}.qp .ln b{display:block;font-weight:600;font-size:13.5px}.qp .ln small{display:block;color:#5b6475;font-size:12px}
+.qp .am{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.qp .sm{margin:4px 16px 0 auto;padding:0 10px;width:min(300px,calc(100% - 32px))}
+.qp .sm div{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}.qp .sm .t{color:#5b6475}
+.qp .sm .tot{margin-top:6px;padding-top:8px;border-top:2px solid #111827;align-items:baseline}
+.qp .sm .tot span:first-child{font-weight:600;font-size:12px;letter-spacing:1.5px}.qp .sm .tot span:last-child{font-weight:700;font-size:21px;color:#0f2a5c}
+.qp .ft{margin:14px 16px 0;padding:10px 0 14px;border-top:1px solid #e3e7ef;font-size:11.5px;color:#5b6475;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<article id="qPaper" class="qp" aria-hidden="true" lang="en">
+<div class="band"></div>
+<div class="ph"><img src="logo.webp" width="900" height="342" alt=""><div class="bz" id="qBiz"></div></div>
+<div class="tt"><h3>ESTIMATE</h3><span>Date<b id="qDate"></b></span></div>
+<div class="to" id="qTo"></div>
+<div class="it"><div class="hd"><span>Description</span><span>Amount</span></div>
+<div class="ln"><span><b>Service cost</b><small id="qDesc"></small></span><span class="am" id="qSub"></span></div></div>
+<div class="sm"><div><span>Subtotal</span><span class="am" id="qSub2"></span></div>
+<div class="t"><span id="qlE"></span><span class="am" id="qE"></span></div>
+<div class="t"><span id="qlP"></span><span class="am" id="qP"></span></div>
+<div class="tot"><span>TOTAL</span><span id="qTot"></span></div></div>
+<div class="ft"><span>Estimate only, not a receipt.</span><span>Thank you for your business.</span></div>
+</article>
 
 <style>
 .q{margin:12px 0 6px;font-weight:700;font-size:15px}
@@ -201,7 +250,7 @@ async function copy(btn,text,label){try{await navigator.clipboard.writeText(text
 /* ---------- calculadora ---------- */
 const cFields=['millas','rtSi','rtNo','cant','costo','mano','markup','mult','tdesg','mant','mpg','gas','tEst','tPar','dia','noche'];
 const n=id=>Math.max(0,parseFloat($(id).value)||0);
-let Q={},quoteTxt='';
+let Q={},quoteTxt='',qFile=null,qBusy=false;
 function calc(){
  const noche=$('noche').checked,mult=noche?Math.max(1,n('mult')):1;
  const millas=n('millas')*($('rtNo').checked?2:1);
@@ -218,7 +267,8 @@ function calc(){
  const rE=n('tEst'),rP=n('tPar'),txE=r2(subtotal*rE/100),txP=r2(subtotal*rP/100),taxes=r2(txE+txP);
  const total=r2(subtotal+taxes);
  const costoLl=r2(costo*cant),gan=r2(total-taxes-costoLl-gasC-desg-mant);
- Q={noche,cant,pLl,mano,serv,desg,mant,gasC,total,millas};
+ Q={noche,cant,pLl,mano,serv,desg,mant,gasC,total,millas,subtotal,rE,rP,txE,txP};
+ qFile=null;if(!qBusy){$('qPdf').textContent='Crear PDF de la cotización';$('qMsg').textContent=''}
  $('res').classList.toggle('isn',noche);
  $('total').textContent=m(total);
  $('sub').textContent=`${cant} llanta${cant===1?'':'s'} · ${millas.toFixed(1)} millas recorridas · ${noche?'servicio de noche':'servicio de día'}`;
@@ -256,6 +306,56 @@ $('vC').addEventListener('input',calc);$('vC').addEventListener('change',calc);
 $('mas').addEventListener('click',()=>{$('cant').value=Math.round(n('cant'))+1;calc()});
 $('menos').addEventListener('click',()=>{$('cant').value=Math.max(0,Math.round(n('cant'))-1);calc()});
 $('copiarC').addEventListener('click',()=>copy($('copiarC'),quoteTxt,'Copiar cotización'));
+
+/* ---------- PDF y recibo ---------- */
+const enDesc=()=>{const c=Q.cant;return [c>0?`${c} used tire${c===1?'':'s'}`:'', 'mounting & balancing','mobile service'+(Q.noche?' (after hours)':'')].filter(Boolean).join(', ')};
+const bizInfo=()=>{const r=store.get('brmts-recibo2')||{};return{dir:r.bDir||'4682 Yvonne Dr, Baker, LA 70714',tel:r.bTel||'225-936-2521',mail:r.bMail||''}};
+$('hacerRec').addEventListener('click',()=>{
+ store.set('brmts-handoff',{sub:Q.subtotal,desc:enDesc(),cli:$('qCli').value.trim(),ts:Date.now()});
+ location.href='recibo.html';
+});
+const LIBS=['https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'];
+let libsP=null;
+function loadLibs(){if(libsP)return libsP;libsP=Promise.all(LIBS.map(src=>new Promise((ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{libsP=null;bad(new Error('lib'))};document.head.appendChild(s)})));return libsP}
+const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const hoyISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function fillQuote(){
+ const b=bizInfo(),i=b.dir.indexOf(','),bz=$('qBiz');bz.textContent='';
+ [['Baton Rouge Mobile Tires Service',1],...(i>0?[[b.dir.slice(0,i)],[b.dir.slice(i+1).trim()]]:[[b.dir]]),['Phone '+b.tel],[b.mail]].filter(x=>x[0]).forEach(([t,bold])=>{const e=document.createElement(bold?'b':'span');e.textContent=t;e.style.display='block';bz.appendChild(e)});
+ $('qDate').textContent=new Date().toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'});
+ const to=$('qTo');to.textContent='';const c=$('qCli').value.trim();
+ if(c){const l=document.createElement('div');l.className='lb';l.textContent='Prepared for';const n2=document.createElement('b');n2.textContent=c;to.append(l,n2)}else to.style.padding='4px 16px 0';
+ $('qDesc').textContent=enDesc();$('qSub').textContent=m(Q.subtotal);$('qSub2').textContent=m(Q.subtotal);
+ $('qlE').textContent=`Louisiana state tax (${Q.rE}%)`;$('qE').textContent=m(Q.txE);
+ $('qlP').textContent=`Parish tax (${Q.rP}%)`;$('qP').textContent=m(Q.txP);$('qTot').textContent=m(Q.total);
+}
+async function buildPdf(el,name,title){
+ await loadLibs();await document.fonts?.ready;
+ const c=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false});
+ const {jsPDF}=window.jspdf;const W=297.6,H=W*c.height/c.width;
+ const doc=new jsPDF({unit:'pt',format:[W,H],orientation:H>W?'portrait':'landscape',compress:true});
+ doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H);doc.setProperties({title,author:'Baton Rouge Mobile Tires Service'});
+ return new File([doc.output('blob')],name,{type:'application/pdf'});
+}
+let dl=null;try{window.claude?.use?.('downloads')?.then(d=>{dl=d}).catch(()=>{})}catch(e){}
+async function sendFile(f,msg){
+ if(dl){try{await dl.save({filename:f.name,data:f});msg.textContent='Listo: se guardó '+f.name+'.'}catch(e){if(e&&e.code==='declined')return;msg.textContent='No se pudo guardar el PDF aquí.'}return}
+ const data={files:[f],title:f.name};
+ try{if(navigator.canShare&&navigator.canShare(data)){await navigator.share(data);msg.textContent='Listo.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Se descargó '+f.name+'. Mándalo desde tus archivos.'}catch(e){msg.textContent='Este navegador no deja compartir ni descargar el PDF.'}
+}
+$('qPdf').addEventListener('click',async()=>{
+ const b=$('qPdf');
+ if(qFile){sendFile(qFile,$('qMsg'));return}
+ if(qBusy)return;qBusy=true;b.disabled=true;b.textContent='Preparando PDF…';
+ try{fillQuote();const c=$('qCli').value.trim();
+  qFile=await buildPdf($('qPaper'),`Estimate-${hoyISO()}${c?'-'+slug(c):''}.pdf`,'Estimate');
+  b.textContent='Enviar PDF de la cotización';$('qMsg').textContent='PDF listo. Toca otra vez para enviarlo.';
+ }catch(e){b.textContent='Crear PDF de la cotización';$('qMsg').textContent='No se pudo preparar el PDF. Revisa que haya internet la primera vez.'}
+ qBusy=false;b.disabled=false;
+});
+$('qCli').addEventListener('input',()=>{qFile=null;if(!qBusy){$('qPdf').textContent='Crear PDF de la cotización';$('qMsg').textContent=''}});
+setTimeout(()=>loadLibs().catch(()=>{}),2000);
 
 /* ---------- arranque ---------- */
 {const o=store.get('brmts-calc');if(o&&!('tEst' in o)){delete o.mpg;delete o.gas}loadCalc(o)}
