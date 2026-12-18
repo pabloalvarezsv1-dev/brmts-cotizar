@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra sin internet.
-// Cuando cambies index.html, sube el número de versión (v7 -> v8) para que los teléfonos bajen la nueva.
-const CACHE = 'brmts-cotizar-v7';
+// Cuando cambies index.html, sube el número de versión (v8 -> v9) para que los teléfonos bajen la nueva.
+const CACHE = 'brmts-cotizar-v8';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-180.png', './logo.webp', './recibo.html'];
 
 self.addEventListener('install', e => {

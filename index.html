@@ -181,7 +181,7 @@ summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:
 <div class="gan"><span>Ganancia libre</span><strong id="gan">$0</strong></div>
 <p class="hint" id="ganNota" style="margin:4px 0 0"></p>
 <div class="send">
-<label class="qcli" for="qCli">Cliente <em>(opcional, sale en el PDF)</em></label>
+<label class="qcli" for="qCli">Cliente <em>(opcional, sale en el PDF y en el recibo)</em></label>
 <input id="qCli" autocomplete="off" placeholder="Nombre del cliente">
 <button class="btn p" id="hacerRec" type="button">Hacer recibo con este subtotal →</button>
 <button class="btn s2" id="hacerRec0" type="button">Hacer recibo sin este subtotal</button>
@@ -339,6 +339,24 @@ async function buildPdf(el,name,title){
  doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,W,H);doc.setProperties({title,author:'Baton Rouge Mobile Tires Service'});
  return new File([doc.output('blob')],name,{type:'application/pdf'});
 }
+async function buildPagePdf(cli,name){
+ await loadLibs();await document.fonts?.ready;
+ const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+ const c=await html2canvas(document.body,{scale:2,backgroundColor:dark?'#0e0f12':'#f2f2ef',useCORS:true,logging:false,windowWidth:420,width:420,x:0,y:0,scrollX:0,scrollY:0,
+  ignoreElements:el=>el.id==='qPaper'||(el.classList&&(el.classList.contains('send')||el.classList.contains('foot'))),
+  onclone:doc=>{
+   const b=doc.querySelector('.badge');
+   const p=doc.createElement('div');p.style.cssText='position:relative;z-index:1;max-width:1100px;margin:6px auto 0;padding:0 16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 14px Barlow,sans-serif;color:#fff';
+   const l=doc.createElement('span');l.textContent=cli?('Cliente: '+cli):'Cotización';const r=doc.createElement('span');r.style.opacity='.8';r.textContent=new Date().toLocaleDateString('es-US',{day:'numeric',month:'long',year:'numeric'});
+   p.append(l,r);b.after(p);
+   const d=doc.querySelector('#vC details');if(d)d.remove();
+   doc.querySelectorAll('input').forEach(i=>{i.setAttribute('value',i.value)});
+  }});
+ const {jsPDF}=window.jspdf;const W=297.6,H=W*c.height/c.width;
+ const doc=new jsPDF({unit:'pt',format:[W,H],orientation:H>W?'portrait':'landscape',compress:true});
+ doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,W,H);doc.setProperties({title:'Cotización',author:'Baton Rouge Mobile Tires Service'});
+ return new File([doc.output('blob')],name,{type:'application/pdf'});
+}
 let dl=null;try{window.claude?.use?.('downloads')?.then(d=>{dl=d}).catch(()=>{})}catch(e){}
 async function sendFile(f,msg){
  if(dl){try{await dl.save({filename:f.name,data:f});msg.textContent='Listo: se guardó '+f.name+'.'}catch(e){if(e&&e.code==='declined')return;msg.textContent='No se pudo guardar el PDF aquí.'}return}
@@ -350,8 +368,8 @@ $('qPdf').addEventListener('click',async()=>{
  const b=$('qPdf');
  if(qFile){sendFile(qFile,$('qMsg'));return}
  if(qBusy)return;qBusy=true;b.disabled=true;b.textContent='Preparando PDF…';
- try{fillQuote();const c=$('qCli').value.trim();
-  qFile=await buildPdf($('qPaper'),`Estimate-${hoyISO()}${c?'-'+slug(c):''}.pdf`,'Estimate');
+ try{const c=$('qCli').value.trim();
+  qFile=await buildPagePdf(c,`Cotizacion-${hoyISO()}${c?'-'+slug(c):''}.pdf`);
   b.textContent='Enviar PDF de la cotización';$('qMsg').textContent='PDF listo. Toca otra vez para enviarlo.';
  }catch(e){b.textContent='Crear PDF de la cotización';$('qMsg').textContent='No se pudo preparar el PDF. Revisa que haya internet la primera vez.'}
  qBusy=false;b.disabled=false;

@@ -69,7 +69,7 @@ Al final de la cotización hay tres botones:
 
 - **Hacer recibo con este subtotal →** abre `recibo.html` con el **Costo de servicio** ya puesto (el subtotal) y una descripción en inglés. El dueño llena los datos del cliente y, si quiere, cambia el monto. Con **Ver recibo y enviar PDF** se manda el recibo (en inglés) por mensaje.
 - **Hacer recibo sin este subtotal** abre un recibo en blanco para llenarlo todo a mano.
-- **Crear PDF de la cotización** arma un *Estimate* en inglés para el cliente (sin datos internos). Se toca una vez para prepararlo y otra para enviarlo.
+- **Crear PDF de la cotización** hace un PDF de la cotización completa tal como se ve en la pantalla (negro y naranja), con el nombre del cliente y la fecha arriba. Ojo: incluye la ganancia y los costos internos. Se toca una vez para prepararlo y otra para enviarlo.
 - **Copiar cotización** copia el texto.
 
 El recibo vive dentro de esta misma app para que el subtotal pase bien en el iPhone.
@@ -96,7 +96,7 @@ Todos los valores se cambian en **"Ajustes del negocio"** y el teléfono los rec
 ## Cómo cambiar algo más adelante
 
 1. En GitHub, abre `index.html`, toca el lápiz (✏️ Edit), haz el cambio y toca **Commit changes**.
-2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v7`; la próxima sería `brmts-cotizar-v8`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
+2. Abre `sw.js` y sube el número de la versión (ahora va en `brmts-cotizar-v8`; la próxima sería `brmts-cotizar-v9`, y así cada vez). Si no, algunos teléfonos se quedan con la versión vieja guardada.
 3. En 1 o 2 minutos el link ya tiene la versión nueva. Los teléfonos la bajan la próxima vez que abran la app con internet.
 
 ---
