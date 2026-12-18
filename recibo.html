@@ -320,7 +320,7 @@ const h=window.claude?.hot;
 h?.snapshot?.(()=>Object.fromEntries(F.map(k=>[k,$(k).value])));
 const start=d=>{if(!handed&&d&&typeof d==='object'&&'fecha' in d)load(d);calc()};
 h?.ready?h.ready(start):start(h?.data??null);
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>

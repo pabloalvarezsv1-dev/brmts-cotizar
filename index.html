@@ -384,7 +384,7 @@ const snap=()=>Object.fromEntries(cFields.map(k=>[k,$(k).type==='checkbox'||$(k)
 h?.snapshot?.(snap);
 const start=d=>{if(d&&typeof d==='object'&&'millas' in d)loadCalc(d);calc()};
 h?.ready?h.ready(start):start(h?.data??null);
-if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!window.claude){try{const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{})}catch(e){}}
 }
 </script>
 </body>
