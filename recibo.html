@@ -312,7 +312,7 @@ function handoff(){const h=store.get('brmts-handoff');if(!h||!(Date.now()-h.ts<3
  try{localStorage.removeItem('brmts-handoff')}catch(e){}
  ['cli','tel','vAno','vMarca','vModelo','dir','desc'].forEach(k=>$(k).value='');$('pago').selectedIndex=0;$('estado').selectedIndex=0;$('fecha').value=hoy();
  if(h.blank){$('sub').value='';return true}
- $('sub').value=(+h.sub).toFixed(2);if(h.desc)$('desc').value=h.desc;if(h.cli)$('cli').value=h.cli;
+ $('sub').value=(+h.sub).toFixed(2);if(h.cli)$('cli').value=h.cli;
  const t=$('subTip');t.innerHTML='';const b=document.createElement('b');b.textContent='Tomado de la cotización: '+m(+h.sub)+'. ';t.append(b,'Si necesitas, cámbialo aquí.');t.style.color='light-dark(#0f2a5c,#cfe0ff)';
  return true}
 let handed=handoff();
